@@ -74,9 +74,8 @@ function renderer(canvas,studio,isRoom){
  }else if(m==4.){
   // Carry the two lamp intensities and wall orientation separately. Quantizing
   // mixed RGB here would turn a plain wall into unrelated patches of color.
-  vec3 corner=P-vec3(0.,1.84,-2.48);
-  float blue=exp(-1.35*dot(corner,corner));
-  float amber=min(distance(P,vec3(.86,.72,-.22)),distance(P,vec3(2.79,.57,-.24)));
+  float blue=0.;
+  float amber=min(distance(P,vec3(.70,.98,-2.37)),distance(P,vec3(2.76,.98,-2.37)));
   c=vec3(blue,1.-smoothstep(.18,.78,amber),abs(n.x));
  }else if(m==5.||m==6.){
   // Radial bands follow the lathed paper shells. Leave the bamboo dark enough to read.

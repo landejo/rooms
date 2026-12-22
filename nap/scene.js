@@ -11,29 +11,19 @@ function architecture(id){
   const length=id==='north'||id==='south'?314:248;
   box(length/2,105,-3,length+6,210,6,material(4,0xdedee5));
   box(length/2,4,1,length,8,2,trim);box(length/2,210,-3,length+6,1.3,6.3,trim);
-  function windowAt(x,w){
-   box(x,110,1.2,w+8,132,3,trim);box(x,110,3,w,124,1,night);box(x,48,6,w+10,3,13,trim);
-   for(let j=0;j<floor(w/8);j++){
-    const h=17+floor(rand()*45),u=x-w/2+5+j*8;
-    box(u,49+h/2,3.8,7.9,h,.55,material(10,[0x252044,0x383263,0x151630,0x484777][floor(rand()*4)]));
-    for(let y=54;y<h+48;y+=5)for(const dx of [-1.7,1.7])if(rand()<.32)box(u+dx,y,4.15,1.55,1.8,.18,material(11,[0xffbd68,0x87bfff,0xffe8b3][floor(rand()*3)]));
-   }
-   for(const y of [51,111,170])box(x,y,4.9,w,2.7,2,trim);
-   for(const a of [-1,1])box(x+a*w/2,110,5,2,126,3,edge);
+  // Doors sit in the two walls that face the bed: one with a window, and the closet pair.
+  function door(x,w,glass){
+   box(x,91,2,w,182,5,0xe7e4df);box(x,glass?128:89,5,w-13,glass?78:158,1,glass?night:edge);
+   if(glass)box(x,160,6,w-13,22,1.6,material(32,trim));else box(x,89,6,w-15,156,1.6,trim);
+   for(const a of [-1,1])box(x+a*(w/2+.5),92,4,4,184,8,trim);
+   box(x,184,4,w+5,5,8,trim);box(x-w/2+8,84,9,4,4,4,dark);
   }
-  if(id==='north'){
-   windowAt(49,68);windowAt(260,66);box(260,164,6,66,15.5,1.7,material(32,trim));
-  }else if(id==='east')windowAt(119,125);
-  else if(id==='west'){
-   box(206,91,2,65,182,5,0xe7e4df);box(206,89,5,52,158,1,edge);box(206,89,6,50,156,1.6,trim);box(184,84,9,10,2,4,dark);
-   for(const x of [206,38]){for(const a of [-1,1])box(x+a*33,92,4,4,184,8,trim);box(x,184,4,70,5,8,trim)}
-   box(38,90,4,62,180,2,0xe6e3df);box(38,90,6,51,157,1,edge);box(38,90,7,49,155,1,trim);
-   box(60,84,10,10,2,4,dark);box(78,93,2,9,12,3,trim);
-  }
+  if(id==='east')door(178,72,true);
+  else if(id==='south'){door(180,54);door(236,54)}
  }});
 }
 function illustrationAtlas(){
- const size=2048,atlas=document.createElement('canvas');atlas.width=atlas.height=size;
+ const size=4096,atlas=document.createElement('canvas');atlas.width=atlas.height=size;
  const ctx=atlas.getContext('2d'),patches=new Map();let x=0,y=0,row=0;
  function patch(t){
   if(patches.has(t))return patches.get(t);
@@ -55,17 +45,19 @@ function illustrationAtlas(){
 function makeStudio(){
  const {atlas,patch}=illustrationAtlas(),groups=[],products=new Map(),models=new Map();
  const plans=[['floor',0,0,0],['north',0,0,0],['west',0,248,90],['east',314,0,-90],['south',314,248,180]].map(([id,x,z,deg])=>({m:architecture(id),id,x,z,deg,shell:true}));
- for(const [id,x,z,base,w,d,h,deg,cut] of layout){
+ for(const [id,x,z,base,w,d,h,deg,cut,flat] of layout){
   const item=catalog.get(id);
   if(!models.has(id))models.set(id,craft.model(item,items,'portrait'));
   const m=['shelves','curtain','rack'].includes(id)?craft.model(item,items,'room'):models.get(id);
-  plans.push({m,id,x,z,base,w,d,h,deg,cut});
+  plans.push({m,id,x,z,base,w,d,h,deg,cut,flat});
  }
  const size=plans.reduce((n,p)=>n+p.m.faces.length/5*3,0);
  const vertices=new Float32Array(size*9),portrait=new Float32Array(size*3),indices=new Uint32Array(size);
  let count=0;
- for(const {m,id,x,z,base,w,d,h,deg,cut,shell} of plans){
-  const yaw=deg*tau/360,c=cos(yaw),s=sin(yaw),{verts,faces}=m;
+ for(const {m,id,x,z,base,w,d,h,deg,cut,shell,flat} of plans){
+  const yaw=deg*tau/360,c=cos(yaw),s=sin(yaw),{faces}=m,raw=m.verts;
+  // A book in a pile lies on its back cover in the room and stands up in its portrait.
+  const verts=flat?raw.map((v,i)=>i%3===1?raw[i+1]:i%3===2?-raw[i-1]:v):raw;
   const lo=[Infinity,Infinity,Infinity],hi=lo.map(v=>-v);
   for(let i=0;i<verts.length;i++){
    const a=i%3;lo[a]=min(lo[a],verts[i]);hi[a]=max(hi[a],verts[i]);
@@ -105,7 +97,7 @@ function makeStudio(){
     vertices[k+3]=p?p.x+p.w*(t[1]+(n?t[2*n+1]:0)):-1;
     vertices[k+4]=p?p.y+p.h*(t[2]+(n?t[2*n+2]:0)):-1;
     vertices[k+5]=(col>>16&255)/255;vertices[k+6]=(col>>8&255)/255;vertices[k+7]=(col&255)/255;vertices[k+8]=kind;
-    const a=(verts[i]-m.cx)*unit,b=(verts[i+1]-m.cy)*unit+.016*g.width/cos(m.tilt),e=(verts[i+2]-m.cz)*unit;
+    const a=(raw[i]-m.cx)*unit,b=(raw[i+1]-m.cy)*unit+.016*g.width/cos(m.tilt),e=(raw[i+2]-m.cz)*unit;
     portrait[count*3]=a*c+e*s;portrait[count*3+1]=b;portrait[count*3+2]=e*c-a*s;
     indices[count]=count;count++;
    }

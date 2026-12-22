@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Studio objects</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Our room</title>
 <style>
 @font-face{font-family:Albert;src:url(data:font/woff2;base64,FONTDATA) format('woff2');font-weight:100 900;font-display:swap}
 :root{--ink:#25292d;--quiet:#5a6066;--paper:#fafbfc;--wash:#ffffff9c;--side:clamp(16px,1.7vw,30px);--top:max(18px,env(safe-area-inset-top));--base:max(18px,env(safe-area-inset-bottom));color-scheme:light}
 *{box-sizing:border-box}body{margin:0;font:500 15px/1.4 Albert,system-ui,sans-serif;color:var(--ink);background:#dedfe0;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
 body:before{position:fixed;inset:0;content:'';z-index:-1;background:radial-gradient(ellipse 90% 72% at 48% 46%,#eeeeef 0%,#dedfe0 60%,#c5c7c9 100%)}
-body:not([data-page=objects]){overflow:hidden}body[data-page=room]:not(.swapping):before,body.swapping #room,body.lifting #room{background:radial-gradient(ellipse at 48% 48%,#434e60 0%,#2b3342 52%,#191f2a 94%)}body[data-page=room]{color:#f8faff;--wash:#ffffff19;--quiet:#d5dae0}
+body:not([data-page=objects]):not([data-page=library]){overflow:hidden}body[data-page=room]:not(.swapping):before,body.swapping #room,body.lifting #room{background:radial-gradient(ellipse at 48% 48%,#434e60 0%,#2b3342 52%,#191f2a 94%)}body[data-page=room]{color:#f8faff;--wash:#ffffff19;--quiet:#d5dae0}
 [hidden]{display:none!important}button,input,a{color:inherit;font:inherit}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{border:0;padding:0;background:none;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid currentColor;outline-offset:3px}button:disabled{opacity:.4}a{text-decoration:none}
 .round{position:fixed;top:var(--top);left:var(--side);z-index:8;width:clamp(44px,3.6vw,54px);aspect-ratio:1;border-radius:50%;background:var(--wash);display:grid;place-items:center;backdrop-filter:blur(12px)}.round.right{left:auto;right:var(--side)}.round:hover{background:color-mix(in srgb,var(--wash),white 28%)}svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.6}
 #objects{padding:clamp(78px,5.23vw,104px) 3.25vw 6vh;min-height:100dvh}#shelf{--cols:8;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));max-width:1776px;margin:auto;gap:0}#shelf.large{--cols:5}
@@ -24,12 +24,15 @@ body.swapping #objects{visibility:hidden}body.swapping #room{pointer-events:none
 body.swapping .piece canvas{transform:none;transition:none}body.swapping .round{--wash:#ffffffad;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.piece canvas{transition:none;transform:none}}
 #filter small{display:block;margin-top:12px;color:var(--quiet);font-size:12px}
+#library{padding:clamp(78px,5.23vw,104px) 3.25vw 6vh;min-height:100dvh;max-width:1500px;margin:auto}#library input{display:block;width:min(420px,100%);margin:0 auto 34px;background:var(--wash);border:0;border-radius:999px;padding:12px 20px;font-size:16px}#covers{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:30px 22px}
+.volume{display:block;text-align:left;font-size:13px;line-height:1.3}.volume img,.blank{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;box-shadow:0 6px 18px #3c302026;margin-bottom:10px;background:#cfd3d7}.blank{display:grid;place-items:center;padding:12px;text-align:center;font:400 15px/1.2 Georgia,serif}.volume b,.volume span{display:block}.volume b{font-weight:600}.volume span{color:var(--quiet)}.volume .where{color:var(--ink);margin-top:3px}
 </style></head><body data-page="objects">
 <div id="loading" role="status"></div>
 <canvas id="flight" aria-hidden="true" hidden></canvas>
 <button class="round" id="left" hidden></button><button class="round right" id="right" hidden></button>
 <main id="objects" hidden><div id="shelf"></div><div id="empty" hidden>No matches.</div>
 <div id="filter" hidden><input type="search" aria-label="Search objects" placeholder="Search objects" autocomplete="off"><div id="categories"></div><button id="scale">Larger objects</button><small id="weatherCredit" hidden>Weather data: Open-Meteo · CC BY 4.0</small></div></main>
+<main id="library" hidden><input type="search" aria-label="Search books" placeholder="Search by title, author or shelf" autocomplete="off"><div id="covers"></div><div id="none" hidden>No matches.</div></main>
 <div id="hint" hidden></div>
 <section id="detail" hidden><div><div class="specimen"><canvas tabindex="0" aria-label="Drag to rotate. Tap to pause." width="720" height="576"></canvas></div><h1></h1><p id="author" hidden></p><div class="actions"><button id="find">In the room</button><span id="shops" style="display:contents"></span></div></div></section>
 <section id="room" hidden><div id="play" tabindex="0" aria-label="Select an object to view it. Drag to rotate, pinch to zoom, or use the arrow keys. Enter opens the object at the center."><div id="world"></div><canvas id="studioView"></canvas><canvas id="overlay"></canvas></div></section>
@@ -39,7 +42,8 @@ MODEL_JS
 INK_JS
 return {model,render};})();
 </script>
-<script>CATALOG_JS</script><script>
+<script>CATALOG_JS
+COVERS_JS</script><script>
 // Neutral daylight. Keep the warm ramps for wood, paper lights and colored objects.
 const studioPalette=`111624 202636 303849 424d60 5a6576 778394 969fac c1c5c9
  514650 71666c 96898a aeb3b7 d5c7b9 e5dbd2 e5e7e9 fafbfc
@@ -54,6 +58,7 @@ LAYOUT_JS
 SCENE_JS
 OBJECTS_JS
 MAIN_JS
+LIBRARY_JS
 WEATHER_JS
 ROOM_JS
 MOTION_JS

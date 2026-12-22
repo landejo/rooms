@@ -12,9 +12,9 @@ function change(next,keep){
  if(flight?.source)finishFlight();
  dismiss();on('#filter',false);if(page==='objects'&&next!==page)scroll=window.scrollY;
  page=next;document.body.dataset.page=page;
- for(const name of ['objects','detail','room'])on('#'+name,name===page||name===keep);
+ for(const name of ['objects','detail','room','library'])on('#'+name,name===page||name===keep);
  if(page!=='room')hush();if(page==='objects')window.scrollTo(0,scroll);
- const hash=page==='objects'?'':page==='detail'?'#'+selected.id:'#room'+(targetItem?'/'+targetItem.id:'');
+ const hash=page==='objects'?'':page==='library'?'#library':page==='detail'?'#'+selected.id:'#room'+(targetItem?'/'+targetItem.id:'');
  try{history.replaceState(null,'',location.href.split('#')[0]+hash)}catch{}
 }
 const views={lamp:.24,ship:-.52,broad:.33,chair:.55,monitor:-.37,navy:.55,warm:-.51,mug:-.34,car:.86,bed:.23,blue:-.32,micro:.4,screen:.33,stack:.34,otter:-.24,desk:.68,side:-.55,mat:.46,cabinet:-.55};
@@ -51,9 +51,9 @@ window.addEventListener('scroll',dismiss,{passive:true});
 function saveButton(){const yes=saved.has(selected.id);control('#right','save',yes?'Unsave':'Save',()=>{if(yes)saved.delete(selected.id);else saved.add(selected.id);try{localStorage.setItem('rooms-saves',JSON.stringify([...saved]))}catch{}saveButton()},yes)}
 function detail(i,from,source){
  const start=source&&!reduced.matches ? source.getBoundingClientRect() : null;
- selected=i;previous=from;change('detail',start&&from);control('#left','back',from==='room'?'Back to room':'Back to objects',back);saveButton();
+ selected=i;previous=from;change('detail',start&&from);control('#left','back',from==='room'?'Back to room':from==='library'?'Back to books':'Back to objects',back);saveButton();
  const c=$('.specimen canvas');details={i,c,source,a:initial(i),paused:reduced.matches};model(c,i,details.a);
- $('h1').textContent=i.name;$('#author').textContent=i.author||'';on('#author',!!i.author);
+ $('h1').textContent=i.name;$('#author').textContent=[i.author,i.where].filter(Boolean).join(' · ');on('#author',!!i.author);
  $('#shops').innerHTML=shops(i).slice(0,2).map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('');
  $('#find').onclick=()=>from==='room'?back():enterRoom(i,true);
  $('#detail').scrollTop=0;
@@ -91,6 +91,7 @@ function back(){
  if(page==='detail'){
   if(!reduced.matches&&details.source)return returnObject(details.source);
   if(previous==='room')return showRoom();
+  if(previous==='library')return library();
  }
  gallery();
 }
@@ -114,4 +115,4 @@ function tick(time){requestAnimationFrame(tick);if(flight){last=time;stepFlight(
   const {c,i,start}=hovered;model(c,i,initial(i)+.31*(time-start)/1000);
  }
 }
-function start(){bindMotion();const [name,id]=location.hash.slice(1).split('/');list();if(name==='room')enterRoom(catalog.get(id));else if(catalog.has(name))detail(catalog.get(name),'objects');else gallery()}
+function start(){bindMotion();const [name,id]=location.hash.slice(1).split('/');list();if(name==='room')enterRoom(catalog.get(id));else if(name==='library')library();else if(catalog.has(name))detail(catalog.get(name),'objects');else gallery()}
