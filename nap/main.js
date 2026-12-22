@@ -51,7 +51,7 @@ window.addEventListener('scroll',dismiss,{passive:true});
 function saveButton(){const yes=saved.has(selected.id);control('#right','save',yes?'Unsave':'Save',()=>{if(yes)saved.delete(selected.id);else saved.add(selected.id);try{localStorage.setItem('rooms-saves',JSON.stringify([...saved]))}catch{}saveButton()},yes)}
 function detail(i,from,source){
  const start=source&&!reduced.matches ? source.getBoundingClientRect() : null;
- selected=i;previous=from;change('detail',start&&from);control('#left','back',from==='room'?'Back to room':from==='library'?'Back to books':'Back to objects',back);saveButton();
+ selected=i;previous=from;change('detail',start&&from);control('#left','back',from==='room'?'Back to room':from==='library'?'Back to library':'Back to objects',back);saveButton();
  const c=$('.specimen canvas');details={i,c,source,a:initial(i),paused:reduced.matches};model(c,i,details.a);
  $('h1').textContent=i.name;$('#author').textContent=[i.author,i.where].filter(Boolean).join(' · ');on('#author',!!i.author);
  $('#shops').innerHTML=shops(i).slice(0,2).map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('');

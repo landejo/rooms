@@ -1,4 +1,4 @@
-// Open Library cover ids, written by books/covers.mjs.
+// Open Library cover ids and Cover Art Archive links, written by books/covers.mjs.
 const covers={
  "book-the-end-of-everything": 15771528,
  "book-blood-meridian": 419991,
@@ -88,5 +88,20 @@ const covers={
  "book-the-nicomachean-ethics": 6774019,
  "book-selected-letters": 103945,
  "book-common-sense": 5921030,
- "book-1001-paintings-you-must-see-before-you-die": 551357
+ "book-1001-paintings-you-must-see-before-you-die": 551357,
+ "album-give-up": "https://coverartarchive.org/release-group/ee51d41d-d337-3ce1-b72c-3f40e1973e2b/front-250",
+ "album-born-to-run": "https://coverartarchive.org/release-group/e6e5a3fc-80da-4cd9-954f-bd8b6cf1cb75/front-250",
+ "album-recovering-the-satellites": "https://coverartarchive.org/release-group/9bb18f1a-ae46-3fd5-83f6-a86c5f46a5f0/front-250",
+ "album-save-it-for-later": "https://coverartarchive.org/release-group/5624b8e2-98ca-41de-a708-7ce74fdd08fd/front-250",
+ "album-saltburn-original-motion-picture-score": "https://coverartarchive.org/release-group/c67f7a83-ab88-4884-bd50-b28ac9db6c7e/front-250",
+ "album-round-about-midnight": "https://coverartarchive.org/release-group/f493893b-3435-4c45-b38d-71cc8278fcab/front-250",
+ "album-at-the-lighthouse": "https://coverartarchive.org/release-group/0ab32249-b73e-3bdd-a2ac-bc84523868ab/front-250",
+ "album-stan-getz-and-the-oscar-peterson-trio": "https://coverartarchive.org/release-group/dd46e67f-6a0f-3a16-9455-ed3d614de89a/front-250",
+ "album-horses": "https://coverartarchive.org/release-group/ff8f533c-3cb3-3877-9209-11f433edaad2/front-250",
+ "album-saving-grace": "https://coverartarchive.org/release-group/76d77e6c-60c3-4728-8ba0-e2bf83eedd50/front-250",
+ "album-the-suburbs": "https://coverartarchive.org/release-group/161863df-8451-4567-96c7-6ebd360c15f5/front-250",
+ "album-q-are-we-not-men-a-we-are-devo": "https://coverartarchive.org/release-group/60a754f9-50e1-346a-97db-925a1e2ad7e0/front-250",
+ "album-ghost-in-the-machine": "https://coverartarchive.org/release-group/b25caa9e-e35d-3243-82d7-954da613b782/front-250",
+ "album-the-unseen-in-between": "https://coverartarchive.org/release-group/e917f1e1-0276-4487-b47f-6efb064d3859/front-250",
+ "album-honora": "https://coverartarchive.org/release-group/72a726f5-5a54-4f32-a5bf-fd63289eed20/front-250"
 };

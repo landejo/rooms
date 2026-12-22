@@ -23,11 +23,20 @@ add('pinkbox','Pink storage box',A,'pinkbox','pink translucent plastic storage b
 add('greenbook','Green leather notebook',A,'notebook','green leather traveler notebook','On top of floor stack 5.');
 add('basket','Wicker basket',A,'basket','woven seagrass lidded basket','On top of floor stack 6.');
 add('photo','Framed portrait',D,'photo','black framed portrait photograph','Leaning against the wall at the end of the book stacks.');
-add('reccab','Record cabinet',F,'reccab','walnut record cabinet vinyl storage console','Vinyl spotted here: Counting Crows, Saltburn score, Miles Davis, Cannonball Adderley, Stan Getz & Oscar Peterson, Patti Smith, Robert Plant, Devo, The Police, Andrés Segovia, Arcade Fire, Flea.',1);
+add('reccab','Record cabinet',F,'reccab','walnut record cabinet vinyl storage console','Holds the records, with a glass bowl of paperbacks in the left cubby.',1);
 add('turntable','Turntable',M,'turntable','walnut turntable dust cover','On top of the record cabinet.',1);
 add('bowl','Glass bowl of paperbacks',D,'bowl','large glass bowl','Holds the Penguin Classics in the left cubby of the record cabinet.',1);
 add('busts','Clay busts',D,'busts','colorful clay bust sculptures','A green bust and a red-and-orange one in the record cabinet.',1);
 add('sharpener','Vintage pencil sharpener',D,'sharpener','vintage metal desk pencil sharpener','Cast metal, in the record cabinet.',1);
+// Albums by cubby, listed left to right as you face the cabinet. [title, artist, unsure].
+for(const [place,list] of [
+ ['Record cabinet · middle cubby',[['Give Up','The Postal Service',1],['Born to Run','Bruce Springsteen',1],['Recovering the Satellites','Counting Crows',1],['Save It for Later','Eddie Vedder',1],['Saltburn (Original Motion Picture Score)','Anthony Willis'],['’Round About Midnight','Miles Davis'],['At the Lighthouse','The Cannonball Adderley Quintet'],['Stan Getz and the Oscar Peterson Trio','Stan Getz'],['Horses','Patti Smith'],['Saving Grace','Robert Plant']]],
+ ['Record cabinet · right cubby',[['The Suburbs','Arcade Fire'],['The Guitar and I','Andrés Segovia'],['Q: Are We Not Men? A: We Are Devo!','Devo'],['Ghost in the Machine','The Police'],['The Unseen in Between','Steve Gunn'],['Honora','Flea']]]
+])list.forEach(([name,author,unsure],order)=>{
+ const id='album-'+name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ add(id,name,'Albums','record',name+' '+author+' vinyl',place+' · '+author,1);
+ Object.assign(items.at(-1),{place,author,order,unsure:!!unsure,where:place+' · '+(order+1)+' of '+list.length+' from the left'});
+});
 // Books by place, listed top to bottom as they sit. [title, author, unsure].
 const rows=[
  ['Right nightstand · on top',0,[['The End of Everything','M. John Harrison']]],

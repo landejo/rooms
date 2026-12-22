@@ -41,14 +41,17 @@ const spots={
  'Floor stack 6 · leaning beside it':[36,232,0,180,0,'col'],
  'Record cabinet · left cubby, in the glass bowl':[221,233,22,180,0,'col'],
  'Record cabinet · left cubby, under the glass bowl':[226,233,16.2,-90],
- 'On the floor under the record cabinet':[223,226,0,-90,5.5]
+ 'On the floor under the record cabinet':[223,226,0,-90,5.5],
+ 'Record cabinet · middle cubby':[199.5,229,16.2,90,0,'rec'],
+ 'Record cabinet · right cubby':[163,229,16.2,90,0,'rec']
 };
 const tops={};
 for(const [place,[x,z,base,yaw,thick,mode]] of Object.entries(spots)){
  const pile=items.filter(i=>i.place===place).sort((a,b)=>b.order-a.order);let y=base;
  pile.forEach((i,n)=>{
   const k=items.indexOf(i),r=j=>(k*(7+j*6)%11)/10;
-  if(mode==='art')layout.push([i.id,x,z,y,26,6,31,yaw]);
+  if(mode==='rec')layout.push([i.id,x-(pile.length-1-n)*(place.includes('right')?4.6:3.1),z,y,31,.9,31,yaw]);
+  else if(mode==='art')layout.push([i.id,x,z,y,26,6,31,yaw]);
   else if(mode==='row')layout.push([i.id,x+n*4.6,z,y,15,4.3,21+r(1)*3,yaw]);
   else if(mode==='col')layout.push([i.id,x,z+n*4.4,y,13+r(1)*3,4.1,19+r(2)*3,yaw]);
   else{

@@ -24,7 +24,7 @@ body.swapping #objects{visibility:hidden}body.swapping #room{pointer-events:none
 body.swapping .piece canvas{transform:none;transition:none}body.swapping .round{--wash:#ffffffad;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.piece canvas{transition:none;transform:none}}
 #filter small{display:block;margin-top:12px;color:var(--quiet);font-size:12px}
-#library{padding:clamp(78px,5.23vw,104px) 3.25vw 6vh;min-height:100dvh;max-width:1500px;margin:auto}#library input{display:block;width:min(420px,100%);margin:0 auto 34px;background:var(--wash);border:0;border-radius:999px;padding:12px 20px;font-size:16px}#covers{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:30px 22px}
+#library{padding:clamp(78px,5.23vw,104px) 3.25vw 6vh;min-height:100dvh;max-width:1500px;margin:auto}#kinds{display:flex;justify-content:center;gap:8px;margin-bottom:30px}#kinds button{padding:6px 16px;border-radius:999px}#kinds button[aria-pressed=true]{background:var(--ink);color:var(--paper)}#covers.square img,#covers.square .blank{aspect-ratio:1}#library input{display:block;width:min(420px,100%);margin:0 auto 16px;background:var(--wash);border:0;border-radius:999px;padding:12px 20px;font-size:16px}#covers{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:30px 22px}
 .volume{display:block;text-align:left;font-size:13px;line-height:1.3}.volume img,.blank{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;box-shadow:0 6px 18px #3c302026;margin-bottom:10px;background:#cfd3d7}.blank{display:grid;place-items:center;padding:12px;text-align:center;font:400 15px/1.2 Georgia,serif}.volume b,.volume span{display:block}.volume b{font-weight:600}.volume span{color:var(--quiet)}.volume .where{color:var(--ink);margin-top:3px}
 </style></head><body data-page="objects">
 <div id="loading" role="status"></div>
@@ -32,7 +32,7 @@ body.swapping .piece canvas{transform:none;transition:none}body.swapping .round{
 <button class="round" id="left" hidden></button><button class="round right" id="right" hidden></button>
 <main id="objects" hidden><div id="shelf"></div><div id="empty" hidden>No matches.</div>
 <div id="filter" hidden><input type="search" aria-label="Search objects" placeholder="Search objects" autocomplete="off"><div id="categories"></div><button id="scale">Larger objects</button><small id="weatherCredit" hidden>Weather data: Open-Meteo · CC BY 4.0</small></div></main>
-<main id="library" hidden><input type="search" aria-label="Search books" placeholder="Search by title, author or shelf" autocomplete="off"><div id="covers"></div><div id="none" hidden>No matches.</div></main>
+<main id="library" hidden><input type="search" aria-label="Search books and albums" placeholder="Search by title, author, artist or place" autocomplete="off"><div id="kinds"></div><div id="covers"></div><div id="none" hidden>No matches.</div></main>
 <div id="hint" hidden></div>
 <section id="detail" hidden><div><div class="specimen"><canvas tabindex="0" aria-label="Drag to rotate. Tap to pause." width="720" height="576"></canvas></div><h1></h1><p id="author" hidden></p><div class="actions"><button id="find">In the room</button><span id="shops" style="display:contents"></span></div></div></section>
 <section id="room" hidden><div id="play" tabindex="0" aria-label="Select an object to view it. Drag to rotate, pinch to zoom, or use the arrow keys. Enter opens the object at the center."><div id="world"></div><canvas id="studioView"></canvas><canvas id="overlay"></canvas></div></section>
@@ -757,13 +757,17 @@ function model(item,items,edition){
   tilt=.4;for(let j=0;j<6;j++)box(0,1.5+j*3,0,40-j%2,3,28-j%2,j%2?0xc98f4d:0xb07a3c);
   box(0,19.5,0,42,2,30,0xc98f4d);box(0,13,14.6,5,2,1,0x7a4630);break;
  case 'reccab':{
-  tilt=.28;const wal=0x7a4630,lt=0x9a5a3a,sl=[milk,dark,red,sky,honey,black,white,wood];
+  tilt=.28;const wal=0x7a4630,lt=0x9a5a3a;
   for(const a of both)for(const b of both)box(a*50,7,b*16,3,14,3,wal);
   box(0,15,0,110,2,40,lt);box(0,61,0,110,2.5,40,lt);box(0,38,-19,110,46,2,wal);
   for(const x of [-54,-18,18,54])box(x,38,0,2,46,40,wal);
-  for(let j=0;j<14;j++)box(-12+j*1.6,32,2,1.2,31,31,sl[j%8]);
-  for(let j=0;j<16;j++)box(22+j*1.7,32,2,1.2,31,31,sl[(j*3+1)%8]);
-  box(49,33,2,2.4,33,32,0xf2efe8);break}
+  break}
+ case 'record':{
+  tilt=.2;const n=items.filter(i=>i.art==='record').indexOf(item),bg=[0x152543,0xb63431,0x1f5c55,0xe6decd,0x212442,0xeacb88,0x6e2d35,0x27678b,0x2d2b3b,0xd3c5a6,0x347c87,0xbc4626,0x334251,0xe9e6dc,0x44618e,0x784833][n%16];
+  const fg=((bg>>16)+(bg>>8&255))>310?ink:white,t=surface(64,64,bg);let lines=[''];
+  for(const word of item.name.replace(/[^A-Za-z0-9 ]/g,'').split(' ')){if((lines.at(-1)+word).length>13)lines.push('');lines[lines.length-1]+=word+' '}
+  lines.slice(0,5).forEach((line,j)=>t.text(line,5,6+j*7,fg));t.dot(32,44,9,mix(bg,fg,.5));t.dot(32,44,3,bg);t.text(item.author.slice(0,14),5,55,fg);
+  disc(5,15.5,-.15,14.6,.3,black,28);box(0,15.5,0,31,31,.5,bg);front(0,15.5,.3,31,31,t);break}
  case 'turntable':tilt=.5;soft(0,3.5,0,44,7,36,2,0x7a4630);cyl(-4,7.6,0,15,1,dark,28);cyl(-4,8.3,0,5,.5,red,16);rod([17,9,-12],[9,9,6],.8,steel);cyl(17,8.5,-12,2,2,gray,10);break;
  case 'pinkbox':tilt=.45;soft(0,4,0,34,8,24,3,0xd98ad6);soft(0,9,0,35,2,25,3,0xe7a6e6);break;
  case 'notebook':tilt=.5;soft(0,2.5,0,20,5,13,2,0x1d4a3c);box(4,2.5,0,.6,5.4,13.4,coral);break;
@@ -1099,11 +1103,20 @@ add('pinkbox','Pink storage box',A,'pinkbox','pink translucent plastic storage b
 add('greenbook','Green leather notebook',A,'notebook','green leather traveler notebook','On top of floor stack 5.');
 add('basket','Wicker basket',A,'basket','woven seagrass lidded basket','On top of floor stack 6.');
 add('photo','Framed portrait',D,'photo','black framed portrait photograph','Leaning against the wall at the end of the book stacks.');
-add('reccab','Record cabinet',F,'reccab','walnut record cabinet vinyl storage console','Vinyl spotted here: Counting Crows, Saltburn score, Miles Davis, Cannonball Adderley, Stan Getz & Oscar Peterson, Patti Smith, Robert Plant, Devo, The Police, Andrés Segovia, Arcade Fire, Flea.',1);
+add('reccab','Record cabinet',F,'reccab','walnut record cabinet vinyl storage console','Holds the records, with a glass bowl of paperbacks in the left cubby.',1);
 add('turntable','Turntable',M,'turntable','walnut turntable dust cover','On top of the record cabinet.',1);
 add('bowl','Glass bowl of paperbacks',D,'bowl','large glass bowl','Holds the Penguin Classics in the left cubby of the record cabinet.',1);
 add('busts','Clay busts',D,'busts','colorful clay bust sculptures','A green bust and a red-and-orange one in the record cabinet.',1);
 add('sharpener','Vintage pencil sharpener',D,'sharpener','vintage metal desk pencil sharpener','Cast metal, in the record cabinet.',1);
+// Albums by cubby, listed left to right as you face the cabinet. [title, artist, unsure].
+for(const [place,list] of [
+ ['Record cabinet · middle cubby',[['Give Up','The Postal Service',1],['Born to Run','Bruce Springsteen',1],['Recovering the Satellites','Counting Crows',1],['Save It for Later','Eddie Vedder',1],['Saltburn (Original Motion Picture Score)','Anthony Willis'],['’Round About Midnight','Miles Davis'],['At the Lighthouse','The Cannonball Adderley Quintet'],['Stan Getz and the Oscar Peterson Trio','Stan Getz'],['Horses','Patti Smith'],['Saving Grace','Robert Plant']]],
+ ['Record cabinet · right cubby',[['The Suburbs','Arcade Fire'],['The Guitar and I','Andrés Segovia'],['Q: Are We Not Men? A: We Are Devo!','Devo'],['Ghost in the Machine','The Police'],['The Unseen in Between','Steve Gunn'],['Honora','Flea']]]
+])list.forEach(([name,author,unsure],order)=>{
+ const id='album-'+name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ add(id,name,'Albums','record',name+' '+author+' vinyl',place+' · '+author,1);
+ Object.assign(items.at(-1),{place,author,order,unsure:!!unsure,where:place+' · '+(order+1)+' of '+list.length+' from the left'});
+});
 // Books by place, listed top to bottom as they sit. [title, author, unsure].
 const rows=[
  ['Right nightstand · on top',0,[['The End of Everything','M. John Harrison']]],
@@ -1135,7 +1148,7 @@ for(const [place,wall,list] of rows)list.forEach(([name,author,unsure],order)=>{
  Object.assign(items.at(-1),{place,author,order,unsure:!!unsure,where:place+(pile?' · '+(order+1)+' of '+list.length+' from the top':'')});
 });
 
-// Open Library cover ids, written by books/covers.mjs.
+// Open Library cover ids and Cover Art Archive links, written by books/covers.mjs.
 const covers={
  "book-the-end-of-everything": 15771528,
  "book-blood-meridian": 419991,
@@ -1225,7 +1238,22 @@ const covers={
  "book-the-nicomachean-ethics": 6774019,
  "book-selected-letters": 103945,
  "book-common-sense": 5921030,
- "book-1001-paintings-you-must-see-before-you-die": 551357
+ "book-1001-paintings-you-must-see-before-you-die": 551357,
+ "album-give-up": "https://coverartarchive.org/release-group/ee51d41d-d337-3ce1-b72c-3f40e1973e2b/front-250",
+ "album-born-to-run": "https://coverartarchive.org/release-group/e6e5a3fc-80da-4cd9-954f-bd8b6cf1cb75/front-250",
+ "album-recovering-the-satellites": "https://coverartarchive.org/release-group/9bb18f1a-ae46-3fd5-83f6-a86c5f46a5f0/front-250",
+ "album-save-it-for-later": "https://coverartarchive.org/release-group/5624b8e2-98ca-41de-a708-7ce74fdd08fd/front-250",
+ "album-saltburn-original-motion-picture-score": "https://coverartarchive.org/release-group/c67f7a83-ab88-4884-bd50-b28ac9db6c7e/front-250",
+ "album-round-about-midnight": "https://coverartarchive.org/release-group/f493893b-3435-4c45-b38d-71cc8278fcab/front-250",
+ "album-at-the-lighthouse": "https://coverartarchive.org/release-group/0ab32249-b73e-3bdd-a2ac-bc84523868ab/front-250",
+ "album-stan-getz-and-the-oscar-peterson-trio": "https://coverartarchive.org/release-group/dd46e67f-6a0f-3a16-9455-ed3d614de89a/front-250",
+ "album-horses": "https://coverartarchive.org/release-group/ff8f533c-3cb3-3877-9209-11f433edaad2/front-250",
+ "album-saving-grace": "https://coverartarchive.org/release-group/76d77e6c-60c3-4728-8ba0-e2bf83eedd50/front-250",
+ "album-the-suburbs": "https://coverartarchive.org/release-group/161863df-8451-4567-96c7-6ebd360c15f5/front-250",
+ "album-q-are-we-not-men-a-we-are-devo": "https://coverartarchive.org/release-group/60a754f9-50e1-346a-97db-925a1e2ad7e0/front-250",
+ "album-ghost-in-the-machine": "https://coverartarchive.org/release-group/b25caa9e-e35d-3243-82d7-954da613b782/front-250",
+ "album-the-unseen-in-between": "https://coverartarchive.org/release-group/e917f1e1-0276-4487-b47f-6efb064d3859/front-250",
+ "album-honora": "https://coverartarchive.org/release-group/72a726f5-5a54-4f32-a5bf-fd63289eed20/front-250"
 };
 </script><script>
 // Neutral daylight. Keep the warm ramps for wood, paper lights and colored objects.
@@ -1664,14 +1692,17 @@ const spots={
  'Floor stack 6 · leaning beside it':[36,232,0,180,0,'col'],
  'Record cabinet · left cubby, in the glass bowl':[221,233,22,180,0,'col'],
  'Record cabinet · left cubby, under the glass bowl':[226,233,16.2,-90],
- 'On the floor under the record cabinet':[223,226,0,-90,5.5]
+ 'On the floor under the record cabinet':[223,226,0,-90,5.5],
+ 'Record cabinet · middle cubby':[199.5,229,16.2,90,0,'rec'],
+ 'Record cabinet · right cubby':[163,229,16.2,90,0,'rec']
 };
 const tops={};
 for(const [place,[x,z,base,yaw,thick,mode]] of Object.entries(spots)){
  const pile=items.filter(i=>i.place===place).sort((a,b)=>b.order-a.order);let y=base;
  pile.forEach((i,n)=>{
   const k=items.indexOf(i),r=j=>(k*(7+j*6)%11)/10;
-  if(mode==='art')layout.push([i.id,x,z,y,26,6,31,yaw]);
+  if(mode==='rec')layout.push([i.id,x-(pile.length-1-n)*(place.includes('right')?4.6:3.1),z,y,31,.9,31,yaw]);
+  else if(mode==='art')layout.push([i.id,x,z,y,26,6,31,yaw]);
   else if(mode==='row')layout.push([i.id,x+n*4.6,z,y,15,4.3,21+r(1)*3,yaw]);
   else if(mode==='col')layout.push([i.id,x,z+n*4.4,y,13+r(1)*3,4.1,19+r(2)*3,yaw]);
   else{
@@ -1929,7 +1960,7 @@ window.addEventListener('scroll',dismiss,{passive:true});
 function saveButton(){const yes=saved.has(selected.id);control('#right','save',yes?'Unsave':'Save',()=>{if(yes)saved.delete(selected.id);else saved.add(selected.id);try{localStorage.setItem('rooms-saves',JSON.stringify([...saved]))}catch{}saveButton()},yes)}
 function detail(i,from,source){
  const start=source&&!reduced.matches ? source.getBoundingClientRect() : null;
- selected=i;previous=from;change('detail',start&&from);control('#left','back',from==='room'?'Back to room':from==='library'?'Back to books':'Back to objects',back);saveButton();
+ selected=i;previous=from;change('detail',start&&from);control('#left','back',from==='room'?'Back to room':from==='library'?'Back to library':'Back to objects',back);saveButton();
  const c=$('.specimen canvas');details={i,c,source,a:initial(i),paused:reduced.matches};model(c,i,details.a);
  $('h1').textContent=i.name;$('#author').textContent=[i.author,i.where].filter(Boolean).join(' · ');on('#author',!!i.author);
  $('#shops').innerHTML=shops(i).slice(0,2).map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('');
@@ -1995,23 +2026,25 @@ function tick(time){requestAnimationFrame(tick);if(flight){last=time;stepFlight(
 }
 function start(){bindMotion();const [name,id]=location.hash.slice(1).split('/');list();if(name==='room')enterRoom(catalog.get(id));else if(name==='library')library();else if(catalog.has(name))detail(catalog.get(name),'objects');else gallery()}
 
-// Browse the books by cover. Each card says where the book lives.
-const volumes=items.filter(i=>i.cat==='Books').sort((a,b)=>a.name.localeCompare(b.name)),lookup=$('#library input');
+// Browse the books and albums by cover. Each card says where it lives.
+const lookup=$('#library input');let shelfKind='Books';
 function blank(i){const d=document.createElement('div');d.className='blank';d.textContent=i.name;return d}
 function shelve(){
- const q=norm(lookup.value.trim()).split(/\s+/),grid=$('#covers');grid.replaceChildren();
- for(const i of volumes){
+ const q=norm(lookup.value.trim()).split(/\s+/),grid=$('#covers');grid.replaceChildren();grid.className=shelfKind==='Albums'?'square':'';
+ for(const i of items.filter(i=>i.cat===shelfKind).sort((a,b)=>a.name.localeCompare(b.name))){
   if(!q.every(w=>norm([i.name,i.author,i.place].join(' ')).includes(w)))continue;
-  const b=document.createElement('button');b.className='volume';
-  if(covers[i.id]){const img=new Image();img.loading='lazy';img.alt='';img.src=`https://covers.openlibrary.org/b/id/${covers[i.id]}-M.jpg`;img.onerror=()=>img.replaceWith(blank(i));b.append(img)}else b.append(blank(i));
+  const b=document.createElement('button'),art=covers[i.id];b.className='volume';
+  if(art){const img=new Image();img.loading='lazy';img.alt='';img.src=typeof art==='number'?`https://covers.openlibrary.org/b/id/${art}-M.jpg`:art;img.onerror=()=>img.replaceWith(blank(i));b.append(img)}else b.append(blank(i));
   for(const [tag,text,name] of [['b',i.name],['span',i.author],['span',i.where+(i.unsure?' · title unconfirmed':''),'where']]){const e=document.createElement(tag);e.textContent=text;if(name)e.className=name;b.append(e)}
   b.onclick=()=>detail(i,'library');grid.append(b);
  }
  on('#none',!grid.childElementCount);
+ document.querySelectorAll('#kinds button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===shelfKind));
 }
 function library(){change('library');control('#left','objects','All objects',gallery);on('#right',false)}
+for(const kind of ['Books','Albums']){const b=document.createElement('button');b.textContent=kind;b.onclick=()=>{shelfKind=kind;shelve()};$('#kinds').append(b)}
 lookup.oninput=shelve;shelve();
-{const b=document.createElement('button');b.textContent='Book library';b.onclick=()=>{toggleFilter();library()};$('#scale').before(b)}
+{const b=document.createElement('button');b.textContent='Books and albums';b.onclick=()=>{toggleFilter();library()};$('#scale').before(b)}
 
 // Baked into the exported room by its creator, never read from a visitor.
 const region=null;
