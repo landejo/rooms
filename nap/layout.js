@@ -13,11 +13,14 @@ const layout=[
  ["armchair",286,84,0,52,52,70,-90],
  ["yarn",53,11,0,18,16,16,0],
  ["photo",8,229,0,34,14,48,90],
- ["reccab",185,228,0,110,40,62,180],
- ["turntable",169,228,62,44,36,9,180],
- ["bowl",226,233,20.5,24,24,9,0],
- ["busts",212,218,16.2,22,12,22,170],
- ["sharpener",232,215,16.2,10,14,15,150]
+ ["reccab",185,411,0,130,44,62,180],
+ ["turntable",169,411,62,44,36,9,180],
+ ["bowl",235,416,20.5,24,24,9,0],
+ ["busts",224,396,16.2,22,12,22,170],
+ ["sharpener",203,395,16.2,10,11,15,150],
+ ["amp",137,408,16.2,21.6,34.5,7.8,180],
+ ["streamer",137,401,24,20.5,20.5,7.3,180],
+ ["bluray",137,401,39,29,21,4.4,180]
 ];
 // Where each named place is, which way its spines face, and how its books sit.
 const spots={
@@ -39,18 +42,18 @@ const spots={
  'Floor stack 5 · standing in front of it':[33,166,0,90,0,'art'],
  'Floor stack 6 · under the wicker basket':[14,198,0,180],
  'Floor stack 6 · leaning beside it':[34,198,0,180,0,'col'],
- 'Record cabinet · left cubby, in the glass bowl':[221,224,22,180,0,'col'],
- 'Record cabinet · left cubby, under the glass bowl':[226,233,16.2,-90],
- 'On the floor under the record cabinet':[223,226,0,-90,5.5],
- 'Record cabinet · middle cubby':[199.5,229,16.2,90,0,'rec'],
- 'Record cabinet · right cubby':[163,229,16.2,90,0,'rec']
+ 'Record cabinet · left cubby, in the glass bowl':[230,407,22,180,0,'col'],
+ 'Record cabinet · left cubby, under the glass bowl':[235,416,16.2,-90],
+ 'On the floor under the record cabinet':[223,409,0,-90,5.5],
+ 'Record cabinet · left cubby, beside the glass bowl':[187,416,16.2,90,0,'rec'],
+ 'Record cabinet · middle cubby':[157,416,16.2,90,0,'rec']
 };
 const tops={};
 for(const [place,[x,z,base,yaw,thick,mode]] of Object.entries(spots)){
  const pile=items.filter(i=>i.place===place).sort((a,b)=>b.order-a.order);let y=base;
  pile.forEach((i,n)=>{
   const k=items.indexOf(i),r=j=>(k*(7+j*6)%11)/10;
-  if(mode==='rec')layout.push([i.id,x-(pile.length-1-n)*(place.includes('right')?4.6:3.1),z,y,31,.9,31,yaw]);
+  if(mode==='rec')layout.push([i.id,x+n*(place.includes('middle')?4.6:2.9),z,y,31,.9,31,yaw]);
   else if(mode==='art')layout.push([i.id,x,z,y,26,6,31,yaw]);
   else if(mode==='row')layout.push([i.id,x+(pile.length-1-n)*4.6,z,y,15,4.3,21+r(1)*3,yaw]);
   else if(mode==='col')layout.push([i.id,x,z+n*4.4,y,13+r(1)*3,4.1,19+r(2)*3,yaw]);

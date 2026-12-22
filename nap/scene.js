@@ -6,9 +6,9 @@ function architecture(id){
   const material=(i,c)=>i*0x1000000+c;
   const trim=0xebecef,edge=0xb3becc,dark=0x30344b,night=material(10,0x22294c);
   if(id==='floor'){
-   soft(157,-6,124,326,10,260,1.5,0x27203d);soft(157,-.68,124,318,1.34,252,.7,material(3,0xc8c9ce));return;
+   soft(157,-6,217.5,326,10,447,1.5,0x27203d);soft(157,-.68,217.5,318,1.34,439,.7,material(3,0xc8c9ce));return;
   }
-  const length=id==='north'||id==='south'?314:248;
+  const length=id==='north'||id==='south'?314:435;
   box(length/2,105,-3,length+6,210,6,material(4,0xdedee5));
   box(length/2,4,1,length,8,2,trim);box(length/2,210,-3,length+6,1.3,6.3,trim);
   // Doors sit in the two walls that face the bed: one with a window, and the closet pair.
@@ -44,7 +44,7 @@ function illustrationAtlas(){
 }
 function makeStudio(){
  const {atlas,patch}=illustrationAtlas(),groups=[],products=new Map(),models=new Map();
- const plans=[['floor',0,0,0],['north',0,0,0],['west',0,248,90],['east',314,0,-90],['south',314,248,180]].map(([id,x,z,deg])=>({m:architecture(id),id,x,z,deg,shell:true}));
+ const plans=[['floor',0,0,0],['north',0,0,0],['west',0,435,90],['east',314,0,-90],['south',314,435,180]].map(([id,x,z,deg])=>({m:architecture(id),id,x,z,deg,shell:true}));
  for(const [id,x,z,base,w,d,h,deg,cut,flat] of layout){
   const item=catalog.get(id);
   if(!models.has(id))models.set(id,craft.model(item,items,'portrait'));

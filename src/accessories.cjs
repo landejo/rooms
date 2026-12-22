@@ -625,10 +625,15 @@ function model(item,items,edition){
   box(0,19.5,0,42,2,30,0xc98f4d);box(0,13,14.6,5,2,1,0x7a4630);break;
  case 'reccab':{
   tilt=.28;const wal=0x7a4630,lt=0x9a5a3a;
-  for(const a of both)for(const b of both)box(a*50,7,b*16,3,14,3,wal);
-  box(0,15,0,110,2,40,lt);box(0,61,0,110,2.5,40,lt);box(0,38,-19,110,46,2,wal);
-  for(const x of [-54,-18,18,54])box(x,38,0,2,46,40,wal);
+  for(const a of both)for(const b of both)box(a*60,7,b*18,3,14,3,wal);
+  box(0,15,0,130,2,44,lt);box(0,61,0,130,2.5,44,lt);box(0,38,-21,130,46,2,wal);
+  // A wide section for the bowl and records, a record cubby, and a shelved bay for the hi-fi.
+  for(const x of [-64,2,32,64])box(x,38,0,2,46,44,wal);
+  box(48,38,0,30,1.6,42,wal);
   break}
+ case 'amp':tilt=.4;box(0,3.9,0,21.6,7.8,34.5,black);disc(6,3.9,17.4,2.2,1,steel);disc(-7.5,3.9,17.3,.8,.5,gray);for(let j=0;j<4;j++)disc(-3+j*1.6,2.6,17.3,.35,.4,red);break;
+ case 'streamer':{tilt=.4;soft(0,3.65,0,20.5,7.3,20.5,1.2,0x8e9099);const t=surface(34,16,glow(0x16233f));t.text('WiiM',9,5,glow(white));front(-3.2,3.65,10.3,11.5,5.4,t);disc(6.2,3.65,10.4,2.3,1,steel);break}
+ case 'bluray':tilt=.4;box(0,2.2,0,29,4.4,21,black);box(-4,2.6,10.55,14,.5,.2,dark);disc(11.5,2.2,10.6,.6,.3,0x4aa3ff);break;
  case 'record':{
   tilt=.2;const n=items.filter(i=>i.art==='record').indexOf(item),bg=[0x152543,0xb63431,0x1f5c55,0xe6decd,0x212442,0xeacb88,0x6e2d35,0x27678b,0x2d2b3b,0xd3c5a6,0x347c87,0xbc4626,0x334251,0xe9e6dc,0x44618e,0x784833][n%16];
   const fg=((bg>>16)+(bg>>8&255))>310?ink:white,t=surface(64,64,bg);let lines=[''];

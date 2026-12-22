@@ -1,32 +1,39 @@
-// Flip through the records like a crate: the front sleeve stands up, the rest wait behind it.
-const records=items.filter(i=>i.cat==='Albums'),sleeves=$('#sleeves');
-let cratePos=0,crateFrom='library',crateDrag=null;
+// Flip through records or books like a crate: the front one stands up, the rest wait behind it.
+const sleeves=$('#sleeves');
+let records=items.filter(i=>i.cat==='Albums'),cratePos=0,crateFrom='library',crateDrag=null;
 const crateItem=()=>records[clamp(round(cratePos),0,records.length-1)];
-for(const [n,i] of records.entries()){
- const s=document.createElement('button'),art=covers[i.id];s.className='sleeve';s.setAttribute('aria-label',i.name+', '+i.author);
- if(art)s.style.backgroundImage=`url(${art.replace('front-250','front-500')})`;else s.textContent=i.name;
- s.onclick=()=>{if(crateDrag?.moved)return;if(n===round(cratePos))detail(i,'crate');else flip(n)};
- sleeves.append(s);
+function fillCrate(list){
+ records=list;sleeves.classList.toggle('tall',list[0].cat==='Books');
+ sleeves.replaceChildren(...list.map((i,n)=>{
+  const s=document.createElement('button');s.className='sleeve';s.setAttribute('aria-label',[i.name,i.author].filter(Boolean).join(', '));s.textContent=i.name;
+  s.onclick=()=>{if(crateDrag?.moved)return;if(n===round(cratePos))detail(i,'crate');else flip(n)};return s;
+ }));
 }
 function layCrate(snap){
  sleeves.classList.toggle('dragging',!snap);
  [...sleeves.children].forEach((s,n)=>{
   const d=n-cratePos,back=max(0,d),gone=clamp(-d,0,1);
+  // Only the few sleeves near the front fetch their art.
+  if(abs(d)<7&&!s.art){s.art=true;const url=coverUrl(records[n],true);if(url){const img=new Image();img.onload=()=>{s.style.backgroundImage=`url(${url})`;s.textContent=''};img.src=url}}
   s.style.transform=`translateY(${-back*11+gone*62}%) translateZ(${-back*60}px) rotateX(${-gone*74}deg)`;
-  s.style.opacity=d<-.9?0:d>5?0:1-gone*.9;s.style.zIndex=200-round(back*2)+(d<0?1:0);s.style.pointerEvents=d<-.5?'none':'';s.tabIndex=n===round(cratePos)?0:-1;
+  s.style.opacity=d<-.9?0:d>5?0:1-gone*.9;s.style.zIndex=1000-round(back*2)+(d<0?1:0);s.style.pointerEvents=d<-.5||d>5?'none':'';s.tabIndex=n===round(cratePos)?0:-1;
  });
  if(!snap)return;
  const i=crateItem();$('#crateInfo b').textContent=i.name;$('#crateInfo span').textContent=i.author;
- $('#crateInfo small').textContent=i.where+(i.unsure?' · title unconfirmed':'');
+ $('#crateInfo small').textContent=`${round(cratePos)+1} of ${records.length} · `+i.where+(i.todo?' · to be identified':i.unsure?' · title unconfirmed':'');
  $('#older').disabled=!round(cratePos);$('#newer').disabled=round(cratePos)===records.length-1;
  if(page==='crate')try{history.replaceState(null,'',location.href.split('#')[0]+'#crate/'+i.id)}catch{}
 }
 function flip(n){cratePos=clamp(round(n),0,records.length-1);layCrate(true)}
-function crate(i,from){
- if(from)crateFrom=from;if(i)cratePos=max(0,records.indexOf(i));
+// With no list given, keep the crate being flipped through if this item is in it; otherwise everything of its kind.
+function crate(i,from,list){
+ if(from)crateFrom=from;
+ if(!list&&(!sleeves.childElementCount||i&&!records.includes(i)))list=items.filter(j=>j.cat===(i?.cat==='Books'?'Books':'Albums'));
+ if(list)fillCrate(list);
+ cratePos=i?max(0,records.indexOf(i)):list?0:cratePos;
  change('crate');control('#left','back',crateFrom==='room'?'Back to room':'Back to library',leaveCrate);on('#right',false);layCrate(true);
 }
-function leaveCrate(){if(crateFrom==='room')showRoom();else{shelfKind='Albums';shelve();library()}}
+function leaveCrate(){if(crateFrom==='room')showRoom();else{if(shelfKind!==records[0].cat){shelfKind=records[0].cat;shelfPlace='';shelve()}library()}}
 function crateKey(e){
  const step={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];
  if(step){e.preventDefault();flip(round(cratePos)+step)}

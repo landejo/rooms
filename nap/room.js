@@ -36,7 +36,7 @@ function resetView(){look=null;zoom=1;pan=[0,0];aside=null;targetItem=null;capti
 function caption(){const i=page==='room'&&targetItem;on('#caption',!!i);if(i)$('#caption').textContent=[i.name,i.where].filter(Boolean).join(' · ')}
 // The angle that shows a place, what to move aside for it, and how close to go.
 function viewFor(i){
- if(i?.wall)return [Math.PI-.15,['bed','dog'],2.8];
+ if(i?.wall)return [Math.PI-.15,null,2.8];
  if(i?.place?.startsWith('Right nightstand · lower'))return [.05,['armchair']];
  if(i?.place?.startsWith('Floor in front'))return [-.24];
  if(i?.place?.includes('upright row'))return [.34];

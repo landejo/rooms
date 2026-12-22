@@ -51,9 +51,16 @@ window.addEventListener('scroll',dismiss,{passive:true});
 function saveButton(){const yes=saved.has(selected.id);control('#right','save',yes?'Unsave':'Save',()=>{if(yes)saved.delete(selected.id);else saved.add(selected.id);try{localStorage.setItem('rooms-saves',JSON.stringify([...saved]))}catch{}saveButton()},yes)}
 function detail(i,from,source){
  const start=source&&!reduced.matches ? source.getBoundingClientRect() : null;
- selected=i;previous=from;change('detail',start&&from);control('#left','back',from==='room'?'Back to room':from==='library'?'Back to library':from==='crate'?'Back to records':'Back to objects',back);saveButton();
+ selected=i;previous=from;change('detail',start&&from);control('#left','back',from==='room'?'Back to room':from==='library'?'Back to library':from==='crate'?'Back to flipping':'Back to objects',back);saveButton();
  const c=$('.specimen canvas');details={i,c,source,a:initial(i),paused:reduced.matches};model(c,i,details.a);
  $('h1').textContent=i.name;$('#author').textContent=[i.author,i.where].filter(Boolean).join(' · ');on('#author',!!(i.author||i.where));
+ // The real cover is fetched only now, for this one book or record; the drawn model stays a tap away.
+ const art=coverUrl(i,true),spec=$('.specimen'),img=$('#cover img'),swap=$('#swap');spec.classList.remove('real');on('#cover',false);on('#swap',false);img.onload=img.onerror=null;
+ if(art){
+  const show=real=>{spec.classList.toggle('real',real);on('#cover',real);swap.textContent=real?'Show the model':'Show the real cover'};
+  $('#cover').className=i.cat==='Albums'?'square':'';$('#cover').onclick=swap.onclick=()=>show(!spec.classList.contains('real'));
+  img.onload=()=>{if(selected===i&&img.naturalWidth>20){on('#swap',true);show(true)}};img.src=art;
+ }
  $('#shops').innerHTML=shops(i).slice(0,2).map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('');
  $('#find').onclick=()=>{if(from==='room')return back();fromLibrary=from==='library';enterRoom(i,true)};
  $('#detail').scrollTop=0;

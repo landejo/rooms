@@ -9,16 +9,16 @@ const only=process.argv[2],missing=[];
 let covers={};if(only)covers=new Function(readFileSync(new URL('src/covers.js',root),'utf8')+';return covers')();
 // Only accept a result whose title really is this book, and prefer an English edition's cover.
 const norm=s=>s.normalize('NFD').toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/^(the|a|an) /,'').trim();
-async function find(title,author){
- const params={title,limit:10,fields:'title,cover_i,language'};if(author)params.author=author;
+async function find(title,author,loose){
+ const params=loose?{q:title+' '+author,limit:10,fields:'title,cover_i,language'}:{title,limit:10,fields:'title,cover_i,language'};if(author&&!loose)params.author=author;
  const r=await fetch('https://openlibrary.org/search.json?'+new URLSearchParams(params),{headers:{'User-Agent':'rooms-book-library'}});
  if(!r.ok)throw Error('Open Library '+r.status);
  const want=norm(title),docs=(await r.json()).docs.filter(d=>d.cover_i&&(norm(d.title)===want||author&&norm(d.title).startsWith(want)));
  return (docs.find(d=>d.language?.includes('eng'))??docs[0])?.cover_i;
 }
-for(const i of only==='albums'?[]:items.filter(i=>i.cat==='Books'&&!i.todo&&!(only==='new'&&(covers[i.id]||/: Book \d/.test(i.name))))){
+for(const i of only==='albums'?[]:items.filter(i=>i.cat==='Books'&&!i.todo&&!(only==='new'&&(covers[i.id]||/: Book \d|^The Space Between Us/.test(i.name))))){
  const title=i.name.replace(/ \(.*\)$/,'').split(':')[0],author=i.author.split(' & ')[0];
- const id=await find(title,author)??await find(title);
+ const id=await find(title,author)??await find(title)??(only==='new'&&author?await find(title,author,true):undefined);
  if(id)covers[i.id]=id;else missing.push(i.name);
  await new Promise(r=>setTimeout(r,350));
 }

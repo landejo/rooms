@@ -23,15 +23,18 @@ add('pinkbox','Pink storage box',A,'pinkbox','pink translucent plastic storage b
 add('greenbook','Green leather notebook',A,'notebook','green leather traveler notebook','On top of floor stack 5.');
 add('basket','Wicker basket',A,'basket','woven seagrass lidded basket','On top of floor stack 6.');
 add('photo','Framed portrait',D,'photo','black framed portrait photograph','Leaning against the wall at the end of the book stacks.');
-add('reccab','Record cabinet',F,'reccab','walnut record cabinet vinyl storage console','Holds the records, with a glass bowl of paperbacks in the left cubby.',1);
-add('turntable','Turntable',M,'turntable','walnut turntable dust cover','On top of the record cabinet.',1);
+add('reccab','Bang & Olufsen walnut record cabinet',F,'reccab','Bang & Olufsen walnut record cabinet','Holds the records and the hi-fi, with a glass bowl of paperbacks in the left cubby.',1);
+add('turntable','Music Hall Classic turntable',M,'turntable','Music Hall Classic turntable','On top of the record cabinet.',1);
 add('bowl','Glass bowl of paperbacks',D,'bowl','large glass bowl','Holds the Penguin Classics in the left cubby of the record cabinet.',1);
 add('busts','Clay busts',D,'busts','colorful clay bust sculptures','A green bust and a red-and-orange one in the record cabinet.',1);
 add('sharpener','Vintage pencil sharpener',D,'sharpener','vintage metal desk pencil sharpener','Cast metal, in the record cabinet.',1);
+add('amp','Rega Brio amplifier',M,'amp','Rega Brio integrated amplifier','Bottom right of the record cabinet, under the WiiM Ultra.',1);
+add('streamer','WiiM Ultra streamer',M,'streamer','WiiM Ultra music streamer','Bottom right of the record cabinet, on top of the Rega Brio.',1);
+add('bluray','Sony Blu-ray player',M,'bluray','Sony Blu-ray player','On the shelf in the right of the record cabinet, above the amplifier.',1);
 // Albums by cubby, listed left to right as you face the cabinet. [title, artist, unsure].
 for(const [place,list] of [
- ['Record cabinet · middle cubby',[['Give Up','The Postal Service',1],['Born to Run','Bruce Springsteen',1],['Recovering the Satellites','Counting Crows',1],['Save It for Later','Eddie Vedder',1],['Saltburn (Original Motion Picture Score)','Anthony Willis'],['’Round About Midnight','Miles Davis'],['At the Lighthouse','The Cannonball Adderley Quintet'],['Stan Getz and the Oscar Peterson Trio','Stan Getz'],['Horses','Patti Smith'],['Saving Grace','Robert Plant']]],
- ['Record cabinet · right cubby',[['The Suburbs','Arcade Fire'],['The Guitar and I','Andrés Segovia'],['Q: Are We Not Men? A: We Are Devo!','Devo'],['Ghost in the Machine','The Police'],['The Unseen in Between','Steve Gunn'],['Honora','Flea']]]
+ ['Record cabinet · left cubby, beside the glass bowl',[['Give Up','The Postal Service',1],['Born to Run','Bruce Springsteen',1],['Recovering the Satellites','Counting Crows',1],['Save It for Later','Eddie Vedder',1],['Saltburn (Original Motion Picture Score)','Anthony Willis'],['’Round About Midnight','Miles Davis'],['At the Lighthouse','The Cannonball Adderley Quintet'],['Stan Getz and the Oscar Peterson Trio','Stan Getz'],['Horses','Patti Smith'],['Saving Grace','Robert Plant']]],
+ ['Record cabinet · middle cubby',[['The Suburbs','Arcade Fire'],['The Guitar and I','Andrés Segovia'],['Q: Are We Not Men? A: We Are Devo!','Devo'],['Ghost in the Machine','The Police'],['The Unseen in Between','Steve Gunn'],['Honora','Flea']]]
 ])list.forEach(([name,author,unsure],order)=>{
  const id='album-'+name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  add(id,name,'Albums','record',name+' '+author+' vinyl',place+' · '+author,1);

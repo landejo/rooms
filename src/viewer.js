@@ -1,5 +1,5 @@
 const {min,max,abs,round,floor,hypot,sin,cos}=Math,tau=2*Math.PI;
-const origin=[1.57,1.02,-1.24],pitch=.576,roomWidth=4.67,home=.75;
+const origin=[1.57,1.02,-.305],pitch=.576,roomWidth=6.15,home=.75;
 function projection(p,angle){const x=p[0]-origin[0],y=p[1]-origin[1],z=p[2]-origin[2],s=sin(angle),c=cos(angle),k=608/roomWidth;return [304+k*(c*x-s*z),273+k*(sin(pitch)*(s*x+c*z)-cos(pitch)*y)]}
 // Shared swatches, from violet shadows through plaster, oak, hot lights, leaves and night glass.
 const neutralStudio=typeof studioPalette==='string';
@@ -54,7 +54,7 @@ function renderer(canvas,studio,isRoom){
  const scene=program(vertex,`in vec3 P;in vec2 T;in vec3 C;flat in float M;
  uniform sampler2D atlas;uniform highp sampler2D shadowTex;uniform bool room;uniform vec3 eye;
  out vec4 frag;
- float shadow(){vec3 p=P-vec3(1.57,1.02,-1.24);float d=dot(p.xz,vec2(-.6,.8));vec2 uv=vec2(dot(p.xz,vec2(.8,.6)),.43589*p.y-.9*d)/5.+.5;float z=.5-(.43589*d+.9*p.y)/10.;float f=0.;
+ float shadow(){vec3 p=P-vec3(1.57,1.02,-.305);float d=dot(p.xz,vec2(-.6,.8));vec2 uv=vec2(dot(p.xz,vec2(.8,.6)),.43589*p.y-.9*d)/7.+.5;float z=.5-(.43589*d+.9*p.y)/10.;float f=0.;
  for(int j=-1;j<=1;j++)for(int k=-1;k<=1;k++)f+=step(texture(shadowTex,uv+vec2(j,k)*.0019).r+.0019,z);return f/9.;}
  vec3 bounce(vec3 p,vec3 n,vec3 hue,float falloff){vec3 v=p-P;return hue*(.42+.58*max(0.,dot(n,normalize(v))))/(1.+falloff*dot(v,v));}
  void main(){vec3 n=normalize(cross(dFdx(P),dFdy(P)));vec4 texel=T.x<0.?vec4(C,1.):texture(atlas,T);if(texel.a<.5)discard;
@@ -114,7 +114,7 @@ function renderer(canvas,studio,isRoom){
    c+=vec3(-.31,-.17,.58)*glow;
    if(m==3.){
     c+=.11*(1.-smoothstep(.18,.64,distance(P.xz,vec2(2.79,-.24))));
-    vec2 d=min(P.xz-vec2(0.,-2.48),vec2(3.14,0.)-P.xz);
+    vec2 d=min(P.xz-vec2(0.,-2.48),vec2(3.14,1.87)-P.xz);
     c*=.73+.27*smoothstep(.0,.26,min(d.x,d.y));
    }
   }
@@ -354,7 +354,7 @@ function renderer(canvas,studio,isRoom){
     const mask=list.map(o=>o.first).join(',');
     if(mask!==lastMask){
      lastMask=mask;pass(shadow,depth,N,N);gl.uniform3fv(uniform(depth,'center'),origin);
-     gl.uniform4f(uniform(depth,'basis'),.8,-.6,.43589,.9);gl.uniform3f(uniform(depth,'scale'),.4,.4,.2);drawList(list.filter(o=>!o.wall));
+     gl.uniform4f(uniform(depth,'basis'),.8,-.6,.43589,.9);gl.uniform3f(uniform(depth,'scale'),2/7,2/7,.2);drawList(list.filter(o=>!o.wall));
     }
    }
    pass(main,scene,W*2,H*2);
