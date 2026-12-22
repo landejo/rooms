@@ -1118,26 +1118,27 @@ for(const [place,list] of [
  Object.assign(items.at(-1),{place,author,order,unsure:!!unsure,where:place+' · '+(order+1)+' of '+list.length+' from the left'});
 });
 // Books by place, listed top to bottom as they sit. [title, author, unsure].
+// unsure 1 is a title read with doubt; 2 is a placeholder for a book nobody has identified yet.
 const rows=[
  ['Right nightstand · on top',0,[['The End of Everything','M. John Harrison']]],
- ['Right nightstand · lower shelf, left pile',0,[['Architecting a Software Factory','Rahul Parundekar'],['Blood Meridian','Cormac McCarthy'],['When You Reach Me','Rebecca Stead'],['Project Hail Mary','Andy Weir'],['Distancing','L. David Marquet & Michael A. Gillespie']]],
+ ['Right nightstand · lower shelf, left pile',0,[['Architecting a Software Factory','Rahul Parundekar'],['Unidentified: plain cream book, no spine showing','Unknown',2],['Blood Meridian','Cormac McCarthy'],['When You Reach Me','Rebecca Stead'],['Project Hail Mary','Andy Weir'],['Distancing','L. David Marquet & Michael A. Gillespie']]],
  ['Right nightstand · lower shelf, right pile',0,[['Bowling Alone','Robert D. Putnam'],['Seven Year Twitch','Marcus Chambers'],['How to Deal with Your Sh*t So Your Kids Don’t Have To','Unknown',1]]],
  ['Left nightstand · on top, front pile',0,[['The Book of Hours','Rainer Maria Rilke'],['The Paris Review','Various'],['A Brief History of Time','Stephen Hawking'],['The Odyssey','Homer']]],
  ['Left nightstand · on top, back pile',0,[['The Fifth Agreement','Don Miguel Ruiz & Don Jose Ruiz'],['The Secret History','Donna Tartt'],['Twelve Steps and Twelve Traditions','Alcoholics Anonymous',1],['Funny Weather','Olivia Laing']]],
  ['Left nightstand · on top, beside the piles',0,[['The Iliad','Homer']]],
  ['Floor in front of the left nightstand',0,[['On Writing','Stephen King'],['The Brothers Karamazov','Fyodor Dostoevsky']]],
  ['Floor stack 1 · beside the left nightstand',0,[['Western Star','David Streitfeld'],['Spare','Prince Harry'],['The Idiot','Fyodor Dostoevsky'],['The Confessions','Jean-Jacques Rousseau'],['Teaching a Stone to Talk','Annie Dillard'],['So Much Longing in So Little Space','Karl Ove Knausgaard'],['Buffalo Girls','Larry McMurtry'],['Cosmicomics','Italo Calvino'],['American Places','Wallace Stegner & Page Stegner'],['Leaving Cheyenne','Larry McMurtry'],['Abundance','Ezra Klein & Derek Thompson']]],
- ['Floor stack 1 · upright row behind it',0,[['Mastering the Data Paradox','Nitin Seth'],['The Complete Essays','Michel de Montaigne'],['Joan Didion: The 1960s & 70s','Joan Didion'],['Working Days','John Steinbeck'],['Joan Didion: Memoirs & Later Writings','Joan Didion'],['Famesick','Lena Dunham'],['107 Days','Kamala Harris']]],
- ['Floor stack 2 · under the pink box',0,[['The Product-Led Organization','Todd Olson'],['The Superhumanities','Jeffrey J. Kripal'],['A Little Life','Hanya Yanagihara'],['Hamlet','William Shakespeare'],['The Edge of Sentience','Jonathan Birch'],['Francis Ponge: Selected Poems','Francis Ponge'],['Team Topologies','Matthew Skelton & Manuel Pais'],['Devotion','Patti Smith']]],
+ ['Floor stack 1 · upright row behind it',0,[['Mastering the Data Paradox','Nitin Seth'],['The Complete Essays','Michel de Montaigne'],['Joan Didion: The 1960s & 70s','Joan Didion'],['Working Days','John Steinbeck'],['Unidentified: maroon hardback, “A History of Roman…”','Unknown',2],['Joan Didion: Memoirs & Later Writings','Joan Didion'],['Famesick','Lena Dunham'],['107 Days','Kamala Harris'],['Unidentified: dark book, spine starts “Powe”','Unknown',2]]],
+ ['Floor stack 2 · under the pink box',0,[['The Product-Led Organization','Todd Olson'],['The Superhumanities','Jeffrey J. Kripal'],['A Little Life','Hanya Yanagihara'],['Hamlet','William Shakespeare'],['Unidentified: thin black book with a red S on the spine','Unknown',2],['The Edge of Sentience','Jonathan Birch'],['Unidentified: white book, spine starts “Free”','Unknown',2],['Francis Ponge: Selected Poems','Francis Ponge'],['Team Topologies','Matthew Skelton & Manuel Pais'],['Devotion','Patti Smith']]],
  ['Floor stack 2 · leaning beside it',0,[['Jens Peter Jacobsen Collection','Jens Peter Jacobsen',1]]],
  ['Floor stack 3',0,[['Transformed','Marty Cagan'],['The Inheritance of Loss','Kiran Desai'],['Augustus','John Williams'],['Poems 1962–2012','Louise Glück'],['In the Shadow of Girls in Blossom','Marcel Proust'],['The Giver','Lois Lowry'],['Butcher’s Crossing','John Williams'],['The Winter of Our Discontent','John Steinbeck'],['Ulysses Unbound','Terence Killeen'],['Awakening the Buddha Within','Lama Surya Das'],['The Last Picture Show','Larry McMurtry'],['Apple in China','Patrick McGee'],['Exit Interview','Kristi Coulter'],['Poorly Made in China','Paul Midler'],['Dying for Friendship and Community','Peter O’Dell & Johan Wikman'],['East of Eden','John Steinbeck'],['The Wild Ass’s Skin','Honoré de Balzac']]],
  ['Floor stack 3 · leaning beside it',0,[['Sing You Home','Jodi Picoult'],['Winning at Deposition','Shane Read']]],
  ['Floor stack 4',0,[['The Brothers Karamazov (Modern Library)','Fyodor Dostoevsky'],['The Swann Way','Marcel Proust'],['Notes to John','Joan Didion'],['1Q84','Haruki Murakami',1],['Lonesome Dove','Larry McMurtry',1],['Malibu Rising','Taylor Jenkins Reid'],['The Tell','Amy Griffin'],['My Struggle: Book 6','Karl Ove Knausgaard',1],['My Struggle: Book 5','Karl Ove Knausgaard'],['My Struggle: Book 4','Karl Ove Knausgaard'],['My Struggle: Book 2','Karl Ove Knausgaard',1],['My Struggle: Book 1','Karl Ove Knausgaard',1],['Villette','Charlotte Brontë']]],
  ['Floor stack 5 · under the green notebook',0,[['A Story for Everything','Corey Rosen'],['Texasville','Larry McMurtry'],['How Customers Behave','Greg Silverman & Dejan Duzevik & Andrea Jones-Rooy'],['The Broken Way','Ann Voskamp',1],['AI-Powered B2B Marketing','Simon Hall'],['Agentic Spec-Driven Development','Anatoly Volkhover',1],['The Technology Fallacy','Gerald C. Kane'],['Why Things Break','Mark E. Eberhart'],['Letters to Felice','Franz Kafka']]],
  ['Floor stack 5 · standing in front of it',0,[['Art: The Definitive Visual History','DK']]],
- ['Floor stack 6 · under the wicker basket',0,[['On the Calculation of Volume II','Solvej Balle'],['The Mom Test','Rob Fitzpatrick'],['The Space Between Us','Daniel Gluck'],['Station Eleven','Emily St. John Mandel'],['Wrinkles in Time','George Smoot & Keay Davidson'],['Signs','Laura Lynne Jackson'],['Stoner','John Williams'],['The Design of Everyday Things','Don Norman'],['May We Feed the King','Rebecca Perry'],['Way of the Peaceful Warrior','Dan Millman'],['Make Peace with Your Mind','Mark Coleman'],['Ulysses','James Joyce'],['Streets of Laredo','Larry McMurtry'],['Dead Man’s Walk','Larry McMurtry'],['The Bell Jar','Sylvia Plath'],['Product Management’s Sacred Seven','Neel Mehta'],['Agile Retrospectives','Esther Derby & Diana Larsen'],['Startup, Scaleup, Screwup','Jurgen Appelo']]],
- ['Floor stack 6 · leaning beside it',0,[['Principles for Success','Ray Dalio'],['A Guide to Drawing','David L. Faber & Daniel M. Mendelowitz']]],
- ['Record cabinet · left cubby, in the glass bowl',1,[['The Nicomachean Ethics','Aristotle'],['Selected Letters','Madame de Sévigné'],['Common Sense','Thomas Paine'],['Demian','Hermann Hesse']]],
+ ['Floor stack 6 · under the wicker basket',0,[['On the Calculation of Volume II','Solvej Balle'],['The Mom Test','Rob Fitzpatrick'],['The Space Between Us','Daniel Gluck'],['Station Eleven','Emily St. John Mandel'],['Wrinkles in Time','George Smoot & Keay Davidson'],['Signs','Laura Lynne Jackson'],['Stoner','John Williams'],['The Design of Everyday Things','Don Norman'],['May We Feed the King','Rebecca Perry'],['Way of the Peaceful Warrior','Dan Millman'],['Make Peace with Your Mind','Mark Coleman'],['Ulysses','James Joyce'],['Streets of Laredo','Larry McMurtry'],['Dead Man’s Walk','Larry McMurtry'],['The Bell Jar','Sylvia Plath'],['Unidentified: dark book with large gold lettering','Unknown',2],['Product Management’s Sacred Seven','Neel Mehta'],['Unidentified: thick dark book with yellowed page edges','Unknown',2],['Agile Retrospectives','Esther Derby & Diana Larsen'],['Startup, Scaleup, Screwup','Jurgen Appelo']]],
+ ['Floor stack 6 · leaning beside it',0,[['Principles for Success','Ray Dalio'],['A Guide to Drawing','David L. Faber & Daniel M. Mendelowitz'],['Unidentified: tan cloth hardback, spine starts “In This”','Unknown',2]]],
+ ['Record cabinet · left cubby, in the glass bowl',1,[['The Nicomachean Ethics','Aristotle'],['Selected Letters','Madame de Sévigné'],['Common Sense','Thomas Paine'],['Demian','Hermann Hesse'],['Unidentified: Penguin Classic with a long cream label','Unknown',2]]],
  ['Record cabinet · left cubby, under the glass bowl',1,[['Matthew Craven (art book)','Matthew Craven',1]]],
  ['On the floor under the record cabinet',1,[['1001 Paintings You Must See Before You Die','Stephen Farthing'],['The Personal Property of Marilyn Monroe','Christie’s']]]
 ];
@@ -1145,7 +1146,7 @@ for(const [place,wall,list] of rows)list.forEach(([name,author,unsure],order)=>{
  const id='book-'+name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
  add(id,name,'Books','book',name+' '+(author==='Unknown'?'':author)+' book',place+' · '+author,wall);
  const pile=list.length>2&&!/upright|leaning|bowl/.test(place);
- Object.assign(items.at(-1),{place,author,order,unsure:!!unsure,where:place+(pile?' · '+(order+1)+' of '+list.length+' from the top':'')});
+ Object.assign(items.at(-1),{place,author:author==='Unknown'?'':author,order,unsure:unsure===1,todo:unsure===2,where:place+(pile?' · '+(order+1)+' of '+list.length+' from the top':'')});
 });
 
 // Open Library cover ids and Cover Art Archive links, written by books/covers.mjs.
@@ -1690,7 +1691,7 @@ const spots={
  'Floor stack 5 · standing in front of it':[33,180,0,90,0,'art'],
  'Floor stack 6 · under the wicker basket':[14,214,0,180],
  'Floor stack 6 · leaning beside it':[36,232,0,180,0,'col'],
- 'Record cabinet · left cubby, in the glass bowl':[221,233,22,180,0,'col'],
+ 'Record cabinet · left cubby, in the glass bowl':[221,224,22,180,0,'col'],
  'Record cabinet · left cubby, under the glass bowl':[226,233,16.2,-90],
  'On the floor under the record cabinet':[223,226,0,-90,5.5],
  'Record cabinet · middle cubby':[199.5,229,16.2,90,0,'rec'],
@@ -2037,7 +2038,7 @@ function shelve(){
   if(!q.every(w=>norm([i.name,i.author,i.place].join(' ')).includes(w)))continue;
   const b=document.createElement('button'),art=covers[i.id];b.className='volume';
   if(art){const img=new Image();img.loading='lazy';img.alt='';img.src=typeof art==='number'?`https://covers.openlibrary.org/b/id/${art}-M.jpg`:art;img.onerror=()=>img.replaceWith(blank(i));b.append(img)}else b.append(blank(i));
-  for(const [tag,text,name] of [['b',i.name],['span',i.author],['span',i.where+(i.unsure?' · title unconfirmed':''),'where']]){const e=document.createElement(tag);e.textContent=text;if(name)e.className=name;b.append(e)}
+  for(const [tag,text,name] of [['b',i.name],['span',i.author],['span',i.where+(i.todo?' · to be identified':i.unsure?' · title unconfirmed':''),'where']]){const e=document.createElement(tag);e.textContent=text;if(name)e.className=name;b.append(e)}
   b.onclick=()=>{shelfScroll=window.scrollY;detail(i,'library')};grid.append(b);
  }
  on('#none',!grid.childElementCount);

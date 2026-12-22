@@ -7,7 +7,7 @@ function shelve(){
   if(!q.every(w=>norm([i.name,i.author,i.place].join(' ')).includes(w)))continue;
   const b=document.createElement('button'),art=covers[i.id];b.className='volume';
   if(art){const img=new Image();img.loading='lazy';img.alt='';img.src=typeof art==='number'?`https://covers.openlibrary.org/b/id/${art}-M.jpg`:art;img.onerror=()=>img.replaceWith(blank(i));b.append(img)}else b.append(blank(i));
-  for(const [tag,text,name] of [['b',i.name],['span',i.author],['span',i.where+(i.unsure?' · title unconfirmed':''),'where']]){const e=document.createElement(tag);e.textContent=text;if(name)e.className=name;b.append(e)}
+  for(const [tag,text,name] of [['b',i.name],['span',i.author],['span',i.where+(i.todo?' · to be identified':i.unsure?' · title unconfirmed':''),'where']]){const e=document.createElement(tag);e.textContent=text;if(name)e.className=name;b.append(e)}
   b.onclick=()=>{shelfScroll=window.scrollY;detail(i,'library')};grid.append(b);
  }
  on('#none',!grid.childElementCount);

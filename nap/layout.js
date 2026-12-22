@@ -39,7 +39,7 @@ const spots={
  'Floor stack 5 · standing in front of it':[33,180,0,90,0,'art'],
  'Floor stack 6 · under the wicker basket':[14,214,0,180],
  'Floor stack 6 · leaning beside it':[36,232,0,180,0,'col'],
- 'Record cabinet · left cubby, in the glass bowl':[221,233,22,180,0,'col'],
+ 'Record cabinet · left cubby, in the glass bowl':[221,224,22,180,0,'col'],
  'Record cabinet · left cubby, under the glass bowl':[226,233,16.2,-90],
  'On the floor under the record cabinet':[223,226,0,-90,5.5],
  'Record cabinet · middle cubby':[199.5,229,16.2,90,0,'rec'],

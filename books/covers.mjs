@@ -16,7 +16,7 @@ async function find(title,author){
  const want=norm(title),docs=(await r.json()).docs.filter(d=>d.cover_i&&(norm(d.title)===want||author&&norm(d.title).startsWith(want)));
  return (docs.find(d=>d.language?.includes('eng'))??docs[0])?.cover_i;
 }
-for(const i of only==='albums'?[]:items.filter(i=>i.cat==='Books'&&!(only==='new'&&(covers[i.id]||/: Book \d/.test(i.name))))){
+for(const i of only==='albums'?[]:items.filter(i=>i.cat==='Books'&&!i.todo&&!(only==='new'&&(covers[i.id]||/: Book \d/.test(i.name))))){
  const title=i.name.replace(/ \(.*\)$/,'').split(':')[0],author=i.author.split(' & ')[0];
  const id=await find(title,author)??await find(title);
  if(id)covers[i.id]=id;else missing.push(i.name);
