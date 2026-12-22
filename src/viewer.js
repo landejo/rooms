@@ -27,8 +27,11 @@ function makeInkTable(){
  return {n,table,palette};
 }
 const inkTable=makeInkTable();
+// Objects moved aside so the one being looked for is not hidden behind them.
+let aside=null;
 function seen(g,a){
  const s=sin(a),c=cos(a);
+ if(aside?.has(g.sku))return false;
  if(({north:c,south:-c,east:-s,west:s})[g.wall]<0)return false;
  if(g.cut==='shelf'&&c>.06||g.cut==='board'&&s>.1)return false;
  return true;

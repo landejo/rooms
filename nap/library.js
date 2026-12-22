@@ -11,9 +11,11 @@ function shelve(){
   b.onclick=()=>{shelfScroll=window.scrollY;detail(i,'library')};grid.append(b);
  }
  on('#none',!grid.childElementCount);
+ on('#dig',shelfKind==='Albums');
  document.querySelectorAll('#kinds button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===shelfKind));
 }
 function library(){fromLibrary=false;change('library');control('#left','objects','All objects',gallery);on('#right',false);window.scrollTo(0,shelfScroll)}
 for(const kind of ['Books','Albums']){const b=document.createElement('button');b.textContent=kind;b.onclick=()=>{shelfKind=kind;shelfScroll=0;shelve()};$('#kinds').append(b)}
+{const b=document.createElement('button');b.id='dig';b.textContent='Flip through';b.onclick=()=>{shelfScroll=0;crate(null,'library')};$('#kinds').append(b)}
 lookup.oninput=()=>{shelfScroll=0;shelve()};shelve();
 {const b=document.createElement('button');b.textContent='Books and albums';b.onclick=()=>{toggleFilter();library()};$('#scale').before(b)}

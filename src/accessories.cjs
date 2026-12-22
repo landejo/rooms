@@ -634,7 +634,7 @@ function model(item,items,edition){
   const fg=((bg>>16)+(bg>>8&255))>310?ink:white,t=surface(64,64,bg);let lines=[''];
   for(const word of item.name.replace(/[^A-Za-z0-9 ]/g,'').split(' ')){if((lines.at(-1)+word).length>13)lines.push('');lines[lines.length-1]+=word+' '}
   lines.slice(0,5).forEach((line,j)=>t.text(line,5,6+j*7,fg));t.dot(32,44,9,mix(bg,fg,.5));t.dot(32,44,3,bg);t.text(item.author.slice(0,14),5,55,fg);
-  disc(5,15.5,-.15,14.6,.3,black,28);box(0,15.5,0,31,31,.5,bg);front(0,15.5,.3,31,31,t);break}
+  disc(5,15.5,0,14.6,.3,black,28);box(0,15.5,0,31,31,.5,bg);front(0,15.5,.3,31,31,t);break}
  case 'turntable':tilt=.5;soft(0,3.5,0,44,7,36,2,0x7a4630);cyl(-4,7.6,0,15,1,dark,28);cyl(-4,8.3,0,5,.5,red,16);rod([17,9,-12],[9,9,6],.8,steel);cyl(17,8.5,-12,2,2,gray,10);break;
  case 'pinkbox':tilt=.45;soft(0,4,0,34,8,24,3,0xd98ad6);soft(0,9,0,35,2,25,3,0xe7a6e6);break;
  case 'notebook':tilt=.5;soft(0,2.5,0,20,5,13,2,0x1d4a3c);box(4,2.5,0,.6,5.4,13.4,coral);break;

@@ -14,7 +14,7 @@ parts={
  'COVERS_JS':(src/'covers.js').read_text(),
  'VIEWER_JS':viewer,
 }
-for name in ('ink','places','layout','scene','objects','weather','room','motion','main','library'):
+for name in ('ink','places','layout','scene','objects','weather','room','motion','main','library','crate'):
     parts[name.upper()+'_JS']=(here/(name+'.js')).read_text()
 for key,text in parts.items():
     assert page.count(key)==1,key

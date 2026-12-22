@@ -31,8 +31,26 @@ function roomFrame(){
  return {width:w*unit,x:x/step,y:y/step,center:[origin[0]+c*dx-s*d,origin[1]+cos(pitch)*dy,origin[2]-s*dx-c*d]};
 }
 new ResizeObserver(sizeRoom).observe(stage);
-function setZoom(z,x=304,y=273){const old=zoom;zoom=clamp(z,1,4);pan[0]+=(old-zoom)*(x-304);pan[1]+=(old-zoom)*(y-273);placeRoom()}
-function resetView(){look=null;zoom=1;pan=[0,0];placeRoom()}
+function setZoom(z,x=304,y=273){const old=zoom;zoom=clamp(z,1,4);if(zoom===1)aside=null;pan[0]+=(old-zoom)*(x-304);pan[1]+=(old-zoom)*(y-273);placeRoom()}
+function resetView(){look=null;zoom=1;pan=[0,0];aside=null;targetItem=null;caption();placeRoom()}
+function caption(){const i=page==='room'&&targetItem;on('#caption',!!i);if(i)$('#caption').textContent=[i.name,i.where].filter(Boolean).join(' · ')}
+// The angle that shows a place, what to move aside for it, and how close to go.
+function viewFor(i){
+ if(i?.wall)return [Math.PI-.15,['bed','dog'],2.8];
+ if(i?.place?.startsWith('Right nightstand · lower'))return [.05,['armchair']];
+ if(i?.place?.startsWith('Floor in front'))return [-.24];
+ if(i?.place?.includes('upright row'))return [.34];
+ if(i?.id==='yarn')return [.05];
+ return [home];
+}
+// Ring the one book or record being looked for, so it stands out from its pile.
+function markTarget(t){
+ const d=table.pixels;if(!targetItem||!d)return;
+ const id=studio.groups.indexOf(studio.products.get(targetItem.id))+1,{width:w,height:h}=overlay;
+ const is=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&d[((h-1-y)*w+x)*4]===id;
+ paint.fillStyle=floor(t*2.5)%2?'#ffd84a':'#fff6c2';
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(!is(x,y)&&(is(x-1,y)||is(x+1,y)||is(x,y-1)||is(x,y+1)))paint.fillRect(x,y,1,1);
+}
 function prepareRoom(){
  sizeRoom();
  if(!drawStudio)drawStudio=renderer(view,studio,true);
@@ -40,14 +58,14 @@ function prepareRoom(){
 }
 function showRoom(){
  change('room');if(fromLibrary)control('#left','back','Back to library',library);else control('#left','objects','All objects',()=>swapViews(false));soundButton();
- prepareRoom();
+ prepareRoom();caption();
 }
 function enterRoom(i,fromDetail=false){
- angle=i?.wall ? Math.PI+.31 : i?.id==='chair' ? 1.54 : home;
- targetItem=i;resetView();
+ const [turn,hide,close=2.15]=viewFor(i);
+ resetView();angle=turn;targetItem=i;aside=hide?new Set(hide):null;
  if(i){
   const mesh=studio.products.get(i.id),[x,y]=screen(mesh.pin);
-  const z=clamp(roomWidth*.72/mesh.width,1.15,2.15);
+  const z=clamp(roomWidth*.72/mesh.width,1.15,close);
   look={to:[(304-x)*z,(273-y)*z],z,t:fromDetail?1:0};
  }
  if(fromDetail&&!reduced.matches)return returnObject(world);
@@ -109,7 +127,7 @@ function roomTick(time,dt){
  if(!moved&&!lifted&&(reduced.matches||time-lastRoomTime<.085))return;
  lastRoomTime=time;now=reduced.matches?2:time;
  frame.sky=outside;
- drawStudio(angle,now,null,{frame});weather(now);dirty=false;
+ drawStudio(angle,now,null,{frame});weather(now);markTarget(now);dirty=false;
 }
 function locationInRoom(e){const b=world.getBoundingClientRect();return [(e.clientX-b.left)/b.width*608,(e.clientY-b.top)/b.height*546]}
 function pixelAt(e){return [floor(e.clientX/step),floor(e.clientY/step)]}
@@ -124,7 +142,7 @@ function itemAt(x,y){
  return nearest;
 }
 function visit(x,y){
- const i=itemAt(x,y);if(i)detail(i,'room',world);else if(zoom>1)resetView();
+ const i=itemAt(x,y);if(i?.id==='reccab'||i?.cat==='Albums')crate(i.cat==='Albums'?i:null,'room');else if(i)detail(i,'room',world);else if(zoom>1||targetItem)resetView();
 }
 stage.onpointerenter=e=>{if(e.pointerType==='mouse')mousePoint=pixelAt(e)};
 stage.onpointerleave=e=>{if(e.pointerType==='mouse')mousePoint=null};

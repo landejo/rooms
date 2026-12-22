@@ -12,9 +12,9 @@ function change(next,keep){
  if(flight?.source)finishFlight();
  dismiss();on('#filter',false);if(page==='objects'&&next!==page)scroll=window.scrollY;
  const forward=!popping&&next!==page&&next!=='objects';page=next;document.body.dataset.page=page;
- for(const name of ['objects','detail','room','library'])on('#'+name,name===page||name===keep);
+ for(const name of ['objects','detail','room','library','crate'])on('#'+name,name===page||name===keep);
  if(page!=='room')hush();if(page==='objects')window.scrollTo(0,scroll);
- const hash=page==='objects'?'':page==='library'?'#library':page==='detail'?'#'+selected.id:'#room'+(targetItem?'/'+targetItem.id:'');
+ const hash=page==='objects'?'':page==='library'?'#library':page==='crate'?'#crate/'+crateItem().id:page==='detail'?'#'+selected.id:'#room'+(targetItem?'/'+targetItem.id:'');
  try{history[forward?'pushState':'replaceState'](null,'',location.href.split('#')[0]+hash)}catch{}
 }
 const views={lamp:.24,ship:-.52,broad:.33,chair:.55,monitor:-.37,navy:.55,warm:-.51,mug:-.34,car:.86,bed:.23,blue:-.32,micro:.4,screen:.33,stack:.34,otter:-.24,desk:.68,side:-.55,mat:.46,cabinet:-.55};
@@ -51,9 +51,9 @@ window.addEventListener('scroll',dismiss,{passive:true});
 function saveButton(){const yes=saved.has(selected.id);control('#right','save',yes?'Unsave':'Save',()=>{if(yes)saved.delete(selected.id);else saved.add(selected.id);try{localStorage.setItem('rooms-saves',JSON.stringify([...saved]))}catch{}saveButton()},yes)}
 function detail(i,from,source){
  const start=source&&!reduced.matches ? source.getBoundingClientRect() : null;
- selected=i;previous=from;change('detail',start&&from);control('#left','back',from==='room'?'Back to room':from==='library'?'Back to library':'Back to objects',back);saveButton();
+ selected=i;previous=from;change('detail',start&&from);control('#left','back',from==='room'?'Back to room':from==='library'?'Back to library':from==='crate'?'Back to records':'Back to objects',back);saveButton();
  const c=$('.specimen canvas');details={i,c,source,a:initial(i),paused:reduced.matches};model(c,i,details.a);
- $('h1').textContent=i.name;$('#author').textContent=[i.author,i.where].filter(Boolean).join(' · ');on('#author',!!i.author);
+ $('h1').textContent=i.name;$('#author').textContent=[i.author,i.where].filter(Boolean).join(' · ');on('#author',!!(i.author||i.where));
  $('#shops').innerHTML=shops(i).slice(0,2).map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('');
  $('#find').onclick=()=>{if(from==='room')return back();fromLibrary=from==='library';enterRoom(i,true)};
  $('#detail').scrollTop=0;
@@ -88,10 +88,12 @@ panel.onpointerup=e=>{
 panel.onlostpointercapture=panel.onpointercancel=e=>{if(details.drag?.id===e.pointerId)details.drag=null};
 function back(){
  if(page==='room')return fromLibrary?library():swapViews(false);
+ if(page==='crate')return leaveCrate();
  if(page==='detail'){
   if(!reduced.matches&&details.source)return returnObject(details.source);
   if(previous==='room')return showRoom();
   if(previous==='library')return library();
+  if(previous==='crate')return crate(selected);
  }
  gallery();
 }
@@ -104,6 +106,7 @@ document.onkeydown=e=>{
  if(e.target===input)return;
  if(e.key==='/'&&page==='objects'){e.preventDefault();if($('#filter').hidden)toggleFilter();else input.focus()}
  if(page==='room')roomKey(e);
+ if(page==='crate')crateKey(e);
  if(page==='detail'&&['ArrowLeft','ArrowRight'].includes(e.key)){details.a+=e.key==='ArrowLeft'?-.19:.19;model(details.c,details.i,details.a)}
 };
 let last=0;
@@ -115,6 +118,6 @@ function tick(time){requestAnimationFrame(tick);if(flight){last=time;stepFlight(
   const {c,i,start}=hovered;model(c,i,initial(i)+.31*(time-start)/1000);
  }
 }
-function route(){const [name,id]=location.hash.slice(1).split('/');if(name==='room')enterRoom(catalog.get(id));else if(name==='library')library();else if(catalog.has(name))detail(catalog.get(name),'objects');else gallery()}
+function route(){const [name,id]=location.hash.slice(1).split('/');if(name==='room')enterRoom(catalog.get(id));else if(name==='crate')crate(catalog.get(id));else if(name==='library')library();else if(catalog.has(name))detail(catalog.get(name),'objects');else gallery()}
 window.addEventListener('popstate',()=>{if(flight?.source)finishFlight();popping=true;try{route()}finally{popping=false}});
 function start(){bindMotion();list();popping=true;route();popping=false}
