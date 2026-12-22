@@ -13,11 +13,11 @@ const layout=[
  ["armchair",283,84,0,66,66,70,-90],
  ["yarn",53,11,0,18,16,16,0],
  ["photo",9,236,0,46,16,62,90],
- ["reccab",250,228,0,110,40,62,180],
- ["turntable",234,228,62,44,36,9,180],
- ["bowl",291,233,20.5,24,24,9,0],
- ["busts",277,218,16.2,22,12,22,170],
- ["sharpener",297,215,16.2,10,14,15,150]
+ ["reccab",185,228,0,110,40,62,180],
+ ["turntable",169,228,62,44,36,9,180],
+ ["bowl",226,233,20.5,24,24,9,0],
+ ["busts",212,218,16.2,22,12,22,170],
+ ["sharpener",232,215,16.2,10,14,15,150]
 ];
 // Where each named place is, which way its spines face, and how its books sit.
 const spots={
@@ -39,9 +39,9 @@ const spots={
  'Floor stack 5 · standing in front of it':[33,180,0,90,0,'art'],
  'Floor stack 6 · under the wicker basket':[14,214,0,180],
  'Floor stack 6 · leaning beside it':[36,232,0,180,0,'col'],
- 'Record cabinet · left cubby, in the glass bowl':[286,233,22,180,0,'col'],
- 'Record cabinet · left cubby, under the glass bowl':[291,233,16.2,-90],
- 'On the floor under the record cabinet':[288,226,0,-90,5.5]
+ 'Record cabinet · left cubby, in the glass bowl':[221,233,22,180,0,'col'],
+ 'Record cabinet · left cubby, under the glass bowl':[226,233,16.2,-90],
+ 'On the floor under the record cabinet':[223,226,0,-90,5.5]
 };
 const tops={};
 for(const [place,[x,z,base,yaw,thick,mode]] of Object.entries(spots)){

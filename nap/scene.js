@@ -19,7 +19,7 @@ function architecture(id){
    box(x,184,4,w+5,5,8,trim);box(x-w/2+8,84,9,4,4,4,dark);
   }
   if(id==='east')door(178,72,true);
-  else if(id==='south'){door(180,54);door(236,54)}
+  else if(id==='south'){door(218,54);door(274,54)}
  }});
 }
 function illustrationAtlas(){
