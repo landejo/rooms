@@ -3,7 +3,7 @@ const reduced=matchMedia('(prefers-reduced-motion:reduce)'),catalog=new Map(item
 const icons={room:'M3 7.4 12 2l9 5.4v10L12 22l-9-4.6Z M3 7.4l9 5 9-5M12 12.4V22',filter:'M2 7h4m5 0h11M2 17h11m5 0h4 M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',back:'M20 12H4m7-7-7 7 7 7',objects:'M3 7h4v10H3zM10 7h4v10h-4zM17 7h4v10h-4z',close:'M6 6l12 12M6 18 18 6',save:'M6 3h12v18l-6-4-6 4Z',mute:'M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5',sound:'M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12'};
 function control(selector,icon,name,action,filled=false){const button=$(selector);button.hidden=false;button.innerHTML=`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[icon]}" fill="${filled?'currentColor':'none'}"/></svg>`;button.title=name;button.setAttribute('aria-label',name);button.onclick=action}
 const studio=makeStudio(),table=tabletop(studio),left=$('#left'),right=$('#right'),shelf=$('#shelf'),input=$('#filter input');
-let page='objects',selected,previous='objects',category='All',scroll=0,hovered=null,tipTimer=0,details=null;
+let fromLibrary=false,popping=false,page='objects',selected,previous='objects',category='All',scroll=0,hovered=null,tipTimer=0,details=null;
 const saved=new Set();try{for(const id of JSON.parse(localStorage.getItem('rooms-saves')||'[]'))if(catalog.has(id))saved.add(id)}catch{}
 const norm=s=>s.normalize('NFD').toLowerCase().replace(/[̀-ͯ’']/g,'');
 function dismiss(){clearTimeout(tipTimer);on('#hint',false);hovered=null}
@@ -11,11 +11,11 @@ function label(text,x,y){const el=$('#hint');el.textContent=text;el.hidden=false
 function change(next,keep){
  if(flight?.source)finishFlight();
  dismiss();on('#filter',false);if(page==='objects'&&next!==page)scroll=window.scrollY;
- page=next;document.body.dataset.page=page;
+ const forward=!popping&&next!==page&&next!=='objects';page=next;document.body.dataset.page=page;
  for(const name of ['objects','detail','room','library'])on('#'+name,name===page||name===keep);
  if(page!=='room')hush();if(page==='objects')window.scrollTo(0,scroll);
  const hash=page==='objects'?'':page==='library'?'#library':page==='detail'?'#'+selected.id:'#room'+(targetItem?'/'+targetItem.id:'');
- try{history.replaceState(null,'',location.href.split('#')[0]+hash)}catch{}
+ try{history[forward?'pushState':'replaceState'](null,'',location.href.split('#')[0]+hash)}catch{}
 }
 const views={lamp:.24,ship:-.52,broad:.33,chair:.55,monitor:-.37,navy:.55,warm:-.51,mug:-.34,car:.86,bed:.23,blue:-.32,micro:.4,screen:.33,stack:.34,otter:-.24,desk:.68,side:-.55,mat:.46,cabinet:-.55};
 function initial(i){return views[i.id]??(i.place ? .38 : (items.indexOf(i)%2?-.43:.43))}
@@ -23,9 +23,9 @@ function model(c,i,a){table.object(i.id,a,c);c.angle=a}
 // The table rests until an object is approached, like a shelf in a quiet shop.
 const showing=new Set();const observe=new IntersectionObserver(entries=>{for(const e of entries){const c=e.target;if(!c.isConnected||!e.isIntersecting){showing.delete(c);continue}showing.add(c);if(!c.done){const i=catalog.get(c.dataset.id);model(c,i,initial(i));c.done=true}}},{rootMargin:'65px'});
 function filterButton(){control('#right',$('#filter').hidden?'filter':'close',$('#filter').hidden?'Search and filter':'Close filters',toggleFilter,category!=='All'||!!input.value)}
-function toggleFilter(){dismiss();const open=$('#filter').hidden;on('#filter',open);filterButton();if(open)input.focus({preventScroll:true});else input.blur()}
+function toggleFilter(){dismiss();const open=$('#filter').hidden;on('#filter',open);filterButton();if(open&&matchMedia('(hover:hover)').matches)input.focus({preventScroll:true});else input.blur()}
 function gallery(){
- change('objects');if(category==='Saved')list();
+ fromLibrary=false;change('objects');if(category==='Saved')list();
  for(const c of showing)if(!c.done){const i=catalog.get(c.dataset.id);model(c,i,initial(i));c.done=true}
  control('#left','room','Explore the room',()=>swapViews(true));filterButton()
 }
@@ -55,7 +55,7 @@ function detail(i,from,source){
  const c=$('.specimen canvas');details={i,c,source,a:initial(i),paused:reduced.matches};model(c,i,details.a);
  $('h1').textContent=i.name;$('#author').textContent=[i.author,i.where].filter(Boolean).join(' · ');on('#author',!!i.author);
  $('#shops').innerHTML=shops(i).slice(0,2).map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('');
- $('#find').onclick=()=>from==='room'?back():enterRoom(i,true);
+ $('#find').onclick=()=>{if(from==='room')return back();fromLibrary=from==='library';enterRoom(i,true)};
  $('#detail').scrollTop=0;
  if(start)liftObject(i,source,start,c);
 }
@@ -83,11 +83,11 @@ panel.onpointerup=e=>{
  const d=details.drag;if(!d||d.id!==e.pointerId)return;
  details.drag=null;
  if(d.moved||hypot(e.clientX-d.x,e.clientY-d.y)>=5)return;
- if(d.inside)details.paused=!details.paused;else back();
+ if(d.inside)details.paused=!details.paused;
 };
 panel.onlostpointercapture=panel.onpointercancel=e=>{if(details.drag?.id===e.pointerId)details.drag=null};
 function back(){
- if(page==='room')return swapViews(false);
+ if(page==='room')return fromLibrary?library():swapViews(false);
  if(page==='detail'){
   if(!reduced.matches&&details.source)return returnObject(details.source);
   if(previous==='room')return showRoom();
@@ -115,4 +115,6 @@ function tick(time){requestAnimationFrame(tick);if(flight){last=time;stepFlight(
   const {c,i,start}=hovered;model(c,i,initial(i)+.31*(time-start)/1000);
  }
 }
-function start(){bindMotion();const [name,id]=location.hash.slice(1).split('/');list();if(name==='room')enterRoom(catalog.get(id));else if(name==='library')library();else if(catalog.has(name))detail(catalog.get(name),'objects');else gallery()}
+function route(){const [name,id]=location.hash.slice(1).split('/');if(name==='room')enterRoom(catalog.get(id));else if(name==='library')library();else if(catalog.has(name))detail(catalog.get(name),'objects');else gallery()}
+window.addEventListener('popstate',()=>{if(flight?.source)finishFlight();popping=true;try{route()}finally{popping=false}});
+function start(){bindMotion();list();popping=true;route();popping=false}

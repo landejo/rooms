@@ -39,7 +39,7 @@ function prepareRoom(){
  roomTick(performance.now()/1000,0);
 }
 function showRoom(){
- change('room');control('#left','objects','All objects',()=>swapViews(false));soundButton();
+ change('room');if(fromLibrary)control('#left','back','Back to library',library);else control('#left','objects','All objects',()=>swapViews(false));soundButton();
  prepareRoom();
 }
 function enterRoom(i,fromDetail=false){
