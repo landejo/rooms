@@ -625,14 +625,14 @@ function model(item,items,edition){
   box(0,19.5,0,42,2,30,0xc98f4d);box(0,13,14.6,5,2,1,0x7a4630);break;
  case 'reccab':{
   tilt=.28;const wal=0x7a4630,lt=0x9a5a3a;
-  for(const a of both)for(const b of both)box(a*60,7,b*18,3,14,3,wal);
-  box(0,15,0,130,2,44,lt);box(0,61,0,130,2.5,44,lt);box(0,38,-21,130,46,2,wal);
+  for(const a of both)for(const b of both)box(a*67,7,b*18,3,14,3,wal);
+  box(0,15,0,144,2,44,lt);box(0,61,0,144,2.5,44,lt);box(0,38,-21,144,46,2,wal);
   // A wide section for the bowl and records, a record cubby, and a shelved bay for the hi-fi.
-  for(const x of [-64,2,32,64])box(x,38,0,2,46,44,wal);
-  box(48,38,0,30,1.6,42,wal);
+  for(const x of [-71,-5,25,71])box(x,38,0,2,46,44,wal);
+  box(48,38,0,44,1.6,42,wal);
   break}
  case 'amp':tilt=.4;box(0,3.9,0,21.6,7.8,34.5,black);disc(6,3.9,17.4,2.2,1,steel);disc(-7.5,3.9,17.3,.8,.5,gray);for(let j=0;j<4;j++)disc(-3+j*1.6,2.6,17.3,.35,.4,red);break;
- case 'streamer':{tilt=.4;soft(0,3.65,0,20.5,7.3,20.5,1.2,0x8e9099);const t=surface(34,16,glow(0x16233f));t.text('WiiM',9,5,glow(white));front(-3.2,3.65,10.3,11.5,5.4,t);disc(6.2,3.65,10.4,2.3,1,steel);break}
+ case 'streamer':{tilt=.4;soft(0,3.6,0,21.1,7.2,20,1.2,0x8e9099);const t=surface(34,16,glow(0x16233f));t.text('WiiM',9,5,glow(white));front(-3.2,3.65,10.3,11.5,5.4,t);disc(6.2,3.65,10.4,2.3,1,steel);break}
  case 'bluray':tilt=.4;box(0,2.2,0,29,4.4,21,black);box(-4,2.6,10.55,14,.5,.2,dark);disc(11.5,2.2,10.6,.6,.3,0x4aa3ff);break;
  case 'record':{
   tilt=.2;const n=items.filter(i=>i.art==='record').indexOf(item),bg=[0x152543,0xb63431,0x1f5c55,0xe6decd,0x212442,0xeacb88,0x6e2d35,0x27678b,0x2d2b3b,0xd3c5a6,0x347c87,0xbc4626,0x334251,0xe9e6dc,0x44618e,0x784833][n%16];
@@ -651,9 +651,13 @@ function model(item,items,edition){
  case 'photo':tilt=.22;group(0,0,-6,0,1,()=>{box(0,31,0,46,62,3,black);box(0,31,1.6,38,54,.4,dark);box(0,31,1.9,26,38,.3,slate)},-.2);break;
  case 'yarn':tilt=.4;ball(0,8,0,9,8,8,0xe0245e);for(let j=-2;j<=2;j++)rod([j*3-2,2,7],[j*3+2,14,5],.5,0xc01a4d,5);break;
  case 'dog':{
-  tilt=.35;const fur=0xd9a868,deep=0xc48f52;
-  ball(0,9,0,20,9,11,fur);ball(-17,8,4,6,5,5,fur);ball(18,15,2,8,8,7.5,fur);ball(25,13,2,4.4,3.4,3.4,deep);ball(29,14,2,1.3,1.2,1.3,ink);
-  for(const a of both){ball(15,17,2+a*7,3,6,2.4,deep);ball(21,17,2+a*3.4,.9,.9,.9,ink);ball(10,3,a*8,7,3,3.4,fur)}break}
+  // Leo, a big goldendoodle lying down: a long body under a coat of loose curls.
+  tilt=.35;const fur=0xd9a868,deep=0xc48f52,pale=0xe9c48a;
+  ball(0,11,0,30,11,15,fur);ball(-22,11,5,13,11,11,fur);ball(21,13,0,13,12,12.5,fur);ball(-38,9,8,9,4,4,pale);
+  for(let k=0;k<22;k++)ball(-30+k*2.9,17+3*sin(k*2.3),9*sin(k*1.7),5.4,4.2,5.4,k%3?fur:k%2?pale:deep);
+  ball(35,23,2,11,10,10.5,fur);for(let k=0;k<5;k++)ball(31+k*2,31+sin(k*2)*1.2,2+4*sin(k*2.6),4.6,3.6,4.6,k%2?pale:fur);
+  ball(45,19.5,2,6,5,5.6,pale);ball(50.4,20.6,2,2.1,1.8,2.2,ink);
+  for(const a of both){ball(30,19,2+a*10.5,4.4,9.5,3.4,deep);ball(42.6,25,2+a*4.6,1.1,1.1,1.1,ink);ball(26,3.4,a*10,13,3.6,4.8,pale);ball(-12,3.4,a*13,10,3.4,4.6,pale)}break}
  case 'rug':tilt=.7;soft(0,.4,0,240,.8,170,8,0xb9b6ad);box(0,.85,0,222,.1,152,0xcfccc4);break;
  case 'pc':{
   tilt=.28;soft(0,24,0,24,46,44,1,milk);box(0,24,22,21,45,.65,ink);

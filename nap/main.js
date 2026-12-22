@@ -61,7 +61,8 @@ function detail(i,from,source){
   $('#cover').className=i.cat==='Albums'?'square':'';$('#cover').onclick=swap.onclick=()=>show(!spec.classList.contains('real'));
   img.onload=()=>{if(selected===i&&img.naturalWidth>20){on('#swap',true);show(true)}};img.src=art;
  }
- $('#shops').innerHTML=shops(i).slice(0,2).map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('');
+ const things=!['Books','Albums'].includes(i.cat);$('#note').textContent=i.note;on('#note',things);$('#specs').replaceChildren(...(i.specs??[]).map(t=>{const li=document.createElement('li');li.textContent=t;return li}));on('#specs',!!i.specs);$('#from').textContent=i.from?'Figures from '+i.from+'.':'';on('#from',!!i.from);
+ $('#shops').innerHTML=[...(i.link?[['Maker’s page',i.link]]:[]),...shops(i)].slice(0,2).map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('');
  $('#find').onclick=()=>{if(from==='room')return back();fromLibrary=from==='library';enterRoom(i,true)};
  $('#detail').scrollTop=0;
  if(start)liftObject(i,source,start,c);

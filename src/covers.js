@@ -1,4 +1,5 @@
 // Open Library cover ids and Cover Art Archive links, written by books/covers.mjs.
+// The gb: entries are Google Books volume ids, matched by hand for books Open Library has no cover for.
 const covers={
  "book-the-end-of-everything": 15771528,
  "book-blood-meridian": 419991,
@@ -103,5 +104,19 @@ const covers={
  "book-working-days": 8369207,
  "book-devotion": 8179812,
  "book-how-customers-behave": 15467763,
- "book-demian": 12569297
+ "book-demian": 12569297,
+ "book-distancing": "gb:wbgwEQAAQBAJ",
+ "book-how-to-deal-with-your-sh-t-so-your-kids-don-t-have-to": "gb:axhxEQAAQBAJ",
+ "book-the-product-led-organization": "gb:g6z3DwAAQBAJ",
+ "book-the-superhumanities": "gb:FXV-EAAAQBAJ",
+ "book-the-edge-of-sentience": "gb:rsOKEQAAQBAJ",
+ "book-winning-at-deposition": "gb:N-DduQAACAAJ",
+ "book-the-tell": "gb:6_HJ0AEACAAJ",
+ "book-my-struggle-book-5": "gb:vVxhDgAAQBAJ",
+ "book-a-story-for-everything": "gb:Eo5lEQAAQBAJ",
+ "book-ai-powered-b2b-marketing": "gb:IdWYEQAAQBAJ",
+ "book-agentic-spec-driven-development": "gb:kR4R0gEACAAJ",
+ "book-letters-to-felice": "gb:EwVSqTfHdEAC",
+ "book-on-the-calculation-of-volume-ii": "gb:ZOQhEQAAQBAJ",
+ "book-the-design-of-everyday-things": "gb:nVQPAAAAQBAJ"
 };

@@ -1,7 +1,7 @@
 // Browse the books and albums by cover. Each card says where it lives.
 const lookup=$('#library input');let shelfKind='Books',shelfPlace='',shelfScroll=0,shown=[];
 function blank(i){const d=document.createElement('div');d.className='blank';d.textContent=i.name;return d}
-const coverUrl=(i,big)=>{const art=covers[i.id];return !art?'':typeof art==='number'?`https://covers.openlibrary.org/b/id/${art}-${big?'L':'M'}.jpg`:big?art.replace('front-250','front-500'):art};
+const coverUrl=(i,big)=>{const art=covers[i.id];return !art?'':typeof art==='number'?`https://covers.openlibrary.org/b/id/${art}-${big?'L':'M'}.jpg`:art.startsWith('gb:')?`https://books.google.com/books/publisher/content/images/frontcover/${art.slice(3)}?fife=${big?'w480-h720':'w240-h360'}`:big?art.replace('front-250','front-500'):art};
 // A place is a piece of furniture or one floor stack; its piles keep their own headings.
 const whereabouts=i=>i.place.split(' · ')[0];
 function shelve(){
