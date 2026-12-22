@@ -99,5 +99,9 @@ const covers={
  "album-q-are-we-not-men-a-we-are-devo": "https://coverartarchive.org/release-group/60a754f9-50e1-346a-97db-925a1e2ad7e0/front-250",
  "album-ghost-in-the-machine": "https://coverartarchive.org/release-group/b25caa9e-e35d-3243-82d7-954da613b782/front-250",
  "album-the-unseen-in-between": "https://coverartarchive.org/release-group/e917f1e1-0276-4487-b47f-6efb064d3859/front-250",
- "album-honora": "https://coverartarchive.org/release-group/72a726f5-5a54-4f32-a5bf-fd63289eed20/front-250"
+ "album-honora": "https://coverartarchive.org/release-group/72a726f5-5a54-4f32-a5bf-fd63289eed20/front-250",
+ "book-working-days": 8369207,
+ "book-devotion": 8179812,
+ "book-how-customers-behave": 15467763,
+ "book-demian": 12569297
 };

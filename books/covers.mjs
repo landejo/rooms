@@ -4,7 +4,8 @@ import {readFileSync,writeFileSync} from 'node:fs';
 const root=new URL('..',import.meta.url);
 const items=new Function(readFileSync(new URL('src/catalog.js',root),'utf8')+';return items')();
 const only=process.argv[2],missing=[];
-// `node books/covers.mjs albums` keeps the book covers already found and only looks up albums.
+// `albums` keeps the covers already found and only looks up albums; `new` only looks up books that have none.
+// Numbered volumes of one work are left alone: the search cannot tell their covers apart.
 let covers={};if(only)covers=new Function(readFileSync(new URL('src/covers.js',root),'utf8')+';return covers')();
 // Only accept a result whose title really is this book, and prefer an English edition's cover.
 const norm=s=>s.normalize('NFD').toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/^(the|a|an) /,'').trim();
@@ -15,14 +16,14 @@ async function find(title,author){
  const want=norm(title),docs=(await r.json()).docs.filter(d=>d.cover_i&&(norm(d.title)===want||author&&norm(d.title).startsWith(want)));
  return (docs.find(d=>d.language?.includes('eng'))??docs[0])?.cover_i;
 }
-for(const i of only==='albums'?[]:items.filter(i=>i.cat==='Books')){
+for(const i of only==='albums'?[]:items.filter(i=>i.cat==='Books'&&!(only==='new'&&(covers[i.id]||/: Book \d/.test(i.name))))){
  const title=i.name.replace(/ \(.*\)$/,'').split(':')[0],author=i.author.split(' & ')[0];
  const id=await find(title,author)??await find(title);
  if(id)covers[i.id]=id;else missing.push(i.name);
  await new Promise(r=>setTimeout(r,350));
 }
 // Albums: MusicBrainz finds the release group, the Cover Art Archive holds its sleeve.
-for(const i of items.filter(i=>i.cat==='Albums')){
+for(const i of only==='new'?[]:items.filter(i=>i.cat==='Albums')){
  const title=i.name.replace(/ \(.*\)$/,''),q=`releasegroup:"${title}" AND artist:"${i.author}"`;
  let r;for(let n=0;n<5;n++){r=await fetch('https://musicbrainz.org/ws/2/release-group/?fmt=json&limit=5&'+new URLSearchParams({query:q}),{headers:{'User-Agent':'rooms-book-library/1.0'}});if(r.status!==503)break;await new Promise(r=>setTimeout(r,3000))}
  if(!r.ok)throw Error('MusicBrainz '+r.status);
